@@ -27,13 +27,26 @@ const FacilitatorGrid = async () => {
       sx={{
         display: 'flex',
         flexWrap: 'wrap',
-        justifyContent: 'space-around',
+        justifyContent: 'center',
         gap: 2,
+        maxWidth: 656,
+        width: '100%',
+        mx: 'auto',
         my: 3,
       }}
     >
       {facilitators.map((person) => (
-        <Box component='figure' key={person.name} sx={{ m: 0, p: 1, textAlign: 'center', width: SIZE + 16 }}>
+        <Box
+          component='figure'
+          key={person.name}
+          sx={{
+            m: 0,
+            p: 1,
+            textAlign: 'center',
+            boxSizing: 'border-box',
+            flex: `0 0 ${SIZE + 16}px`,
+          }}
+        >
           <ExportedImage
             src={person.image}
             alt={`${person.name}'s headshot`}
