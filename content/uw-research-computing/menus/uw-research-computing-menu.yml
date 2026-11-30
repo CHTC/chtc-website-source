@@ -30,7 +30,7 @@ nav_items:
         name: Bioinformatics Café
       - url: /uw-research-computing/faculty-resources/
         name: Resources for Faculty
-      - url: http://www.osg-htc.org/
+      - url: /uw-research-computing/national-resources/
         name: National Resources
 
 
