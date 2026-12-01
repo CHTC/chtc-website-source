@@ -178,13 +178,17 @@ export default async function Page() {
         <PageTitle component='h2'>Who We Are</PageTitle>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
           We are the University of Wisconsin-Madison&apos;s core computational service provider for
-          large scale computing. CHTC services are open to UW-Madison staff, students, faculty, and
-          external collaborators.
+          large scale and high throughput computing. CHTC services are open to UW-Madison staff, students,
+          faculty, and external collaborators at no-cost.
         </Typography>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
-          We offer both a High Throughput Computing system and a High Performance Computing cluster.
-          Access to CPUs/GPUs, high-memory servers, data storage capacity, as well as personalized
-          consultations and classroom support, are provided at no-cost.
+          CHTC operates a <Link href='htc'>High Throughput Computing</Link> system and a High
+          Performance Computing cluster, providing users with access to CPUs/GPUs, high-memory servers,
+          and data storage capacity for active calculations.
+        </Typography>
+        <Typography paragraph sx={{ lineHeight: 1.7 }}>
+          In addition to compute resources, we provide research computing support through our <Link href='/uw-research-computing/facilitation-team'>Facilitation Team</Link>,
+          who are dedicated to helping all users become proficient via office hours, trainings, consultations, and more.
         </Typography>
 
         <PageTitle component='h2'>Frequently Asked Questions</PageTitle>
