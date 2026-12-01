@@ -103,8 +103,8 @@ export default async function Page() {
       {/* Banner */}
       <Box sx={{ position: 'relative', height: { xs: 280, md: 500 }, overflow: 'hidden' }}>
         <ExportedImage
-          src='/images/Emile_Working.jpg'
-          alt='Emile working in the server room'
+          src='/images/20260417_Morgridge_1476.jpg'
+          alt='Three people looking at a computer monitor in a server room.'
           fill
           priority
           sizes='100vw'
