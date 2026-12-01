@@ -182,7 +182,7 @@ export default async function Page() {
           faculty, and external collaborators at no-cost.
         </Typography>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
-          CHTC operates a <Link href='htc'>High Throughput Computing</Link> system and a High
+          CHTC operates a <Link href='/htc'>High Throughput Computing</Link> system and a High
           Performance Computing cluster, providing users with access to CPUs/GPUs, high-memory servers,
           and data storage capacity for active calculations.
         </Typography>
