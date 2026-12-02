@@ -66,6 +66,14 @@ const FAQS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: 'What scale of computing can I do on CHTC?',
+    answer: (
+      <>
+        You can run at various scales, ranging from laptop-sized tests, to workflows with millions of jobs, to large-scale, multinode simulations. If you have any computing needs beyond the desktop, talk to us or apply for an account.
+      </>
+    ),
+  },
+  {
     question: 'Do I need to know how to code to use CHTC?',
     answer: (
       <>
@@ -178,7 +186,7 @@ export default async function Page() {
         <PageTitle component='h2'>Who We Are</PageTitle>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
           We are the University of Wisconsin-Madison&apos;s core computational service provider for
-          large scale and high throughput computing. CHTC services are open to UW-Madison staff, students,
+          research computing. CHTC services are open to UW-Madison staff, students,
           faculty, and external collaborators at no-cost.
         </Typography>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
