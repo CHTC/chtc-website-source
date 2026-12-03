@@ -4,6 +4,9 @@ description: This guide describes how to build a Docker image that you can use f
 sidebar:
   - htc
 category: Software
+related_pages:
+  - /uw-research-computing/docker-jobs/
+  - /uw-research-computing/docker-test/
 ---
 
 This guide describes how to build a Docker image
@@ -457,8 +460,3 @@ RUN cd /tmp \
  && conda update conda \
  && conda create -n qiime2-2017.10 --file https://data.qiime2.org/distro/core/qiime2-2017.10-conda-linux-64.txt
 ```
-
-## Related Pages
-
-- [Running HTC Jobs Using Docker Containers](/uw-research-computing/docker-jobs/)
-- [Explore and Test Docker Containers](/uw-research-computing/docker-test/)

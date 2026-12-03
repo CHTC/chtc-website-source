@@ -4,9 +4,14 @@ description: How the Campus Computing guides are written, where the files live, 
 sidebar:
   - staff
 noindex: true
+related_pages:
+  - staff/doc-components
+  - staff/adding-news-articles
+  - staff/schedule-calendar
 ---
 
 import Chip from '@mui/material/Chip';
+import RelatedPagesExample from '@/app/uw-research-computing/_components/RelatedPagesExample';
 
 The guides under `/uw-research-computing/` are MDX files in the website repository:
 GitHub-flavored Markdown plus a standard set of components for the things plain Markdown
@@ -84,7 +89,48 @@ category: Special use cases
 | `category`, `order` | Where the guide sits among the guides. Informational. |
 | `width` | `narrow` for long-form prose with no sidebar. |
 | `noindex` | `true` keeps the page out of search engines, the sitemap and the LLM export. Every page in `staff/` sets it. |
+| `related_pages` | Guides to show as cards at the end of the page. List each guide’s path or file name on a separate line, preceded by a `-`. See [related pages cards](#related-pages-cards) for more info. |
+| `related_pages_heading` | The heading above the cards defaults to “Related pages”. To customize it, set `related_pages_heading` to your preferred title, e.g. “Next steps”. |
 | `software`, `software_icon`, `basic_scripting`, `icon`, `alt_title` | Used only by the software overview and basic-scripting tabs; see `<ExcerptTabs />` below. |
+
+### Related pages cards
+
+`related_pages` adds cards linking to other guides at the end of a page, with up to three cards
+per row. Each card shows the linked guide’s title and description.
+
+Add the guides to the page’s frontmatter:
+
+```yaml
+related_pages:
+  - /uw-research-computing/htc-interactive-gpu-jobs/
+  - machine-learning-htc
+  - staff/doc-components
+related_pages_heading: Next steps
+```
+
+renders as:
+
+<RelatedPagesExample
+  heading="Next steps"
+  pages={['/uw-research-computing/htc-interactive-gpu-jobs/', 'machine-learning-htc', 'staff/doc-components']}
+/>
+
+- **Heading:** Defaults to “Related pages.” Set `related_pages_heading` to use another heading,
+  such as “Next steps” or “See also.” The heading also appears in the “On this page” list.
+- **Order:** Cards appear in the order listed. Always write a list, even for one guide, with a
+  `-` before each entry.
+- **Paths:** Use the guide’s full page path (`/uw-research-computing/machine-learning-htc/`) or
+  its file name relative to `docs/`, without the extension (`machine-learning-htc` or
+  `staff/doc-components`). Paths can include anchors, such as
+  `/uw-research-computing/gpu-jobs/#b-submit-jobs-using-gpus-in-chtc`.
+
+#### Link requirements
+
+Only guides can be listed. An entry pointing to another type of site page or an external URL
+causes the build and `check-docs` to fail, with an error naming the file.
+
+Following the style guide, place external links in the page body under a `## More resources`
+heading at the end of the page.
 
 ## Markdown
 
