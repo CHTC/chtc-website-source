@@ -103,7 +103,7 @@ standard set:
 | [`GpuTable`](#gputable) | The GPUs in the HTC pool, from `data/gpus.yaml`. |
 | [`MiniBar`](#minibar) | A short red bar above a heading. |
 | [`Terminal`](#terminal) | A code block showing a terminal session. |
-| [`Tip`](#tip) | A callout box, with an optional title bar. |
+| [`Tip`](#tip) | A red, green or yellow callout box, with an optional title bar. |
 | [`UpcomingEvents`](#upcomingevents) | The next events with a tag, from the events repository. |
 
 The components are defined in `app/uw-research-computing/_components/`, and the standard set
@@ -529,7 +529,10 @@ Used in [Transfer Files between CHTC and your Computer](/uw-research-computing/t
 
 A callout box for notes, warnings and asides. Markdown inside works as usual.
 
+A tip is red by default. To use a different color, add `color="yellow"` or `color="green"`.
+
 - `header`: a title bar. Leave it out for a plain box.
+- `color`: `"yellow"` or `"green"`. Leave it out for red.
 
 Used in [Machine learning/AI workflows on the HTC system](/uw-research-computing/machine-learning-htc/).
 
@@ -544,6 +547,34 @@ Log in with your NetID, not your full email address.
 <Tip header="Note about NetIDs">
 
 Log in with your NetID, not your full email address.
+
+</Tip>
+
+A green tip and a yellow tip:
+
+```markdown
+<Tip header="You're all set" color="green">
+
+Your account is ready to use.
+
+</Tip>
+
+<Tip header="Before you start" color="yellow">
+
+Check your quota before submitting a large batch of jobs.
+
+</Tip>
+```
+
+<Tip header="You're all set" color="green">
+
+Your account is ready to use.
+
+</Tip>
+
+<Tip header="Before you start" color="yellow">
+
+Check your quota before submitting a large batch of jobs.
 
 </Tip>
 
