@@ -99,6 +99,8 @@ Frontmatter is validated at build (`app/uw-research-computing/_lib/docs.ts`); an
 | `sidebar` | `[htc]`, `[hpc]` or `[htc, hpc]`: which guide sidebars the page shows. Leave out for a standalone page. |
 | `category`, `order` | Where the guide sits among the guides (informational). |
 | `width` | `narrow` for long-form prose. |
+| `related_pages` | Guides shown as cards at the end of the page, each by path (`/uw-research-computing/gpu-jobs/`) or file name (`gpu-jobs`). Each card shows the guide's `title` and the start of its `description`. |
+| `related_pages_heading` | The heading above the cards defaults to `Related pages`. To customize it, set `related_pages_heading` to your preferred title, e.g. `Next steps`. |
 | `software`, `software_icon`, `basic_scripting`, `icon`, `alt_title` | Used by the software overview and basic-scripting tabs. |
 
 A page's excerpt (shown on those tabs) is everything before a `{/* more */}` line, or its first paragraph.
