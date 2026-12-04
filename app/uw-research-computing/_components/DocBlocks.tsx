@@ -7,33 +7,57 @@ import { Box, Button as MuiButton, Paper, Typography } from '@mui/material';
  * grid markup the Jekyll site used; each is a plain server component.
  */
 
-const ACCENT = '#b70101';
-const TIP_BG = '#f9e6e7';
+/*
+ * Each Tip color: the border, the title bar's background and its text. The
+ * text is darker than the border where needed (yellow, blue) so the title
+ * stays readable against its pale background.
+ *
+ * red: cautions (the default). yellow: warnings, tips and tricks.
+ * green: good to know. blue: background information.
+ */
+const TIP_COLORS = {
+  red: { border: '#b70101', bg: '#f9e6e7', text: '#b70101' },
+  yellow: { border: '#e0a800', bg: '#fff8e1', text: '#6b4f00' },
+  green: { border: '#2e7d32', bg: '#e8f5e9', text: '#1b5e20' },
+  blue: { border: '#4a9fd8', bg: '#e8f4fc', text: '#0b4f7c' },
+} as const;
 
 /** A callout box, optionally with a title bar. */
-export const Tip = ({ header, children }: { header?: string; children: ReactNode }) => (
-  <Box
-    component='aside'
-    sx={{
-      my: 2.5,
-      border: 2,
-      borderColor: ACCENT,
-      borderRadius: 1,
-      overflow: 'hidden',
-      bgcolor: 'background.paper',
-    }}
-  >
-    {header && (
-      <Typography
-        component='div'
-        sx={{ px: 2, py: 1, bgcolor: TIP_BG, color: ACCENT, fontWeight: 700, fontSize: '1.05rem' }}
-      >
-        {header}
-      </Typography>
-    )}
-    <Box sx={{ px: 2, py: 1.5, '& > :last-child': { mb: 0 } }}>{children}</Box>
-  </Box>
-);
+export const Tip = ({
+  header,
+  color = 'red',
+  children,
+}: {
+  header?: string;
+  /** The border and title bar color, by kind of message. Defaults to red, for cautions. */
+  color?: keyof typeof TIP_COLORS;
+  children: ReactNode;
+}) => {
+  const tipColor = TIP_COLORS[color] ?? TIP_COLORS.red;
+  return (
+    <Box
+      component='aside'
+      sx={{
+        my: 2.5,
+        border: 2,
+        borderColor: tipColor.border,
+        borderRadius: 1,
+        overflow: 'hidden',
+        bgcolor: 'background.paper',
+      }}
+    >
+      {header && (
+        <Typography
+          component='div'
+          sx={{ px: 2, py: 1, bgcolor: tipColor.bg, color: tipColor.text, fontWeight: 700, fontSize: '1.05rem' }}
+        >
+          {header}
+        </Typography>
+      )}
+      <Box sx={{ px: 2, py: 1.5, '& > :last-child': { mb: 0 } }}>{children}</Box>
+    </Box>
+  );
+};
 
 /** A code block showing a terminal session: dark, no left rule. */
 export const Terminal = ({ children }: { children: ReactNode }) => (
