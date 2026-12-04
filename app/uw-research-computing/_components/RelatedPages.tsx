@@ -1,4 +1,6 @@
-import { Box, Card, CardActionArea, cardActionAreaClasses, Typography } from '@mui/material';
+import { Box, Card, CardActionArea, cardActionAreaClasses, svgIconClasses, Typography } from '@mui/material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { cardExcerpt } from '../_lib/cardExcerpt';
 import type { RelatedPage } from '../_lib/docs';
 import { SCROLL_MARGIN } from '../_lib/layout';
 
@@ -11,14 +13,11 @@ export const DEFAULT_RELATED_PAGES_HEADING = 'Related pages';
 /** Space between the cards; the column widths are worked out from it. */
 const GAP = '1.5rem';
 
-/** Lines of a guide's description shown before it is cut off. */
-const EXCERPT_LINES = 3;
-
 /**
  * The end of a guide: under a heading such as "Related pages" or "Next
  * steps", a card for each guide its `related_pages` frontmatter names, with
- * that guide's title and description, up to three to a row. Renders nothing
- * without any.
+ * that guide's title, its description cut to fit (`cardExcerpt`) and an
+ * arrow, up to three to a row. Renders nothing without any.
  */
 const RelatedPages = ({
   pages,
@@ -68,7 +67,7 @@ const RelatedPages = ({
                 height: '100%',
                 border: 2,
                 borderColor: 'primary.main',
-                borderRadius: 4,
+                borderRadius: 1,
                 // The theme hides a card's border on hover; keep the red one.
                 '&:hover': { borderColor: 'primary.main' },
               }}
@@ -77,33 +76,33 @@ const RelatedPages = ({
                 href={page.href}
                 sx={{
                   height: '100%',
-                  px: 2.5,
-                  py: 3,
+                  px: 3,
+                  pt: 3.5,
+                  pb: 2.5,
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'flex-start',
+                  alignItems: 'center',
                   textAlign: 'center',
                   // No darkening on hover; the highlight still marks keyboard focus.
                   [`&:hover:not(.${cardActionAreaClasses.focusVisible}) .${cardActionAreaClasses.focusHighlight}`]: {
                     opacity: 0,
                   },
+                  // The arrow nudges toward the page it leads to.
+                  [`&:hover .${svgIconClasses.root}, &.${cardActionAreaClasses.focusVisible} .${svgIconClasses.root}`]: {
+                    transform: 'translateX(4px)',
+                  },
                 }}
               >
-                <Typography component='h3' variant='h6' sx={{ fontWeight: 700, mb: 1 }}>
+                <Typography component='h3' variant='h6' sx={{ fontWeight: 700, mb: 1.5 }}>
                   {page.title}
                 </Typography>
-                <Typography
-                  variant='body2'
-                  sx={{
-                    color: 'text.secondary',
-                    display: '-webkit-box',
-                    WebkitLineClamp: EXCERPT_LINES,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {page.excerpt}
+                <Typography variant='body2' sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+                  {cardExcerpt(page.excerpt)}
                 </Typography>
+                {/* At the foot of every card, so the arrows in a row line up. */}
+                <Box sx={{ mt: 'auto', pt: 2.5, display: 'flex' }}>
+                  <ArrowForwardIcon sx={{ color: 'primary.main', transition: 'transform 0.2s ease' }} />
+                </Box>
               </CardActionArea>
             </Card>
           </li>
