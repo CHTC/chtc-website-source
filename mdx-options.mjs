@@ -36,6 +36,7 @@ export const mdxOptions = {
     ['rehype-highlight', HIGHLIGHT_OPTIONS],
     // `export const tableOfContents`, with the ids rehype-slug gave the headings.
     '@stefanprobst/rehype-extract-toc',
+    local('rehypeCardToc.mjs'),
     '@stefanprobst/rehype-extract-toc/mdx',
   ],
 };

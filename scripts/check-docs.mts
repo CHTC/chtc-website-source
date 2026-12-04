@@ -9,7 +9,7 @@ import path from 'path';
 import { compile, createProcessor, type CompileOptions } from '@mdx-js/mdx';
 import { VFile } from 'vfile';
 import { mdxOptions } from '../mdx-options.mjs';
-import { getDocs } from '../app/uw-research-computing/_lib/docs';
+import { docHeadings, getDocs } from '../app/uw-research-computing/_lib/docs';
 import { docComponents } from '../app/uw-research-computing/_components/docComponents';
 
 type PluginSpec = string | [string, unknown];
@@ -27,6 +27,38 @@ const load = (specs: PluginSpec[]): Promise<Pluggable[]> =>
 
 const remarkPlugins = await load(mdxOptions.remarkPlugins as PluginSpec[]);
 const rehypePlugins = await load(mdxOptions.rehypePlugins as PluginSpec[]);
+
+const cardTocFixture = new VFile({
+  path: path.join(process.cwd(), 'content', 'uw-research-computing', 'docs', 'card-toc-check.mdx'),
+  value: `# Overview
+
+## Before
+
+<Card id="anchored-card" title="Anchored card">
+
+Card content.
+
+</Card>
+
+<Card title="Unanchored card">
+
+Card content.
+
+</Card>
+
+## After`,
+});
+await compile(cardTocFixture, { remarkPlugins, rehypePlugins });
+const fixtureItems = docHeadings(cardTocFixture.data.toc).map(({ id, text }) => [id, text]);
+const expectedFixtureItems = [
+  ['overview', 'Overview'],
+  ['before', 'Before'],
+  ['anchored-card', 'Anchored card'],
+  ['after', 'After'],
+];
+if (JSON.stringify(fixtureItems) !== JSON.stringify(expectedFixtureItems)) {
+  throw new Error(`Anchored Card TOC regression: expected ${JSON.stringify(expectedFixtureItems)}, got ${JSON.stringify(fixtureItems)}`);
+}
 
 type Node = { type: string; name?: string | null; value?: string; children?: Node[] };
 
