@@ -9,13 +9,17 @@ import { Box, Button as MuiButton, Paper, Typography } from '@mui/material';
 
 /*
  * Each Tip color: the border, the title bar's background and its text. The
- * text is darker than the border where needed (yellow) so the title stays
- * readable against its pale background.
+ * text is darker than the border where needed (yellow, blue) so the title
+ * stays readable against its pale background.
+ *
+ * red: cautions (the default). yellow: warnings, tips and tricks.
+ * green: good to know. blue: background information.
  */
 const TIP_COLORS = {
   red: { border: '#b70101', bg: '#f9e6e7', text: '#b70101' },
-  green: { border: '#2e7d32', bg: '#e8f5e9', text: '#1b5e20' },
   yellow: { border: '#e0a800', bg: '#fff8e1', text: '#6b4f00' },
+  green: { border: '#2e7d32', bg: '#e8f5e9', text: '#1b5e20' },
+  blue: { border: '#4a9fd8', bg: '#e8f4fc', text: '#0b4f7c' },
 } as const;
 
 /** A callout box, optionally with a title bar. */
@@ -25,7 +29,7 @@ export const Tip = ({
   children,
 }: {
   header?: string;
-  /** The border and title bar color. Defaults to red. */
+  /** The border and title bar color, by kind of message. Defaults to red, for cautions. */
   color?: keyof typeof TIP_COLORS;
   children: ReactNode;
 }) => {
