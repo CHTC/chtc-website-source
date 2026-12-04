@@ -7,30 +7,39 @@ noindex: true
 ---
 
 This document outlines a structure for organizing documentation on the CHTC website. The goal
-is to make technical information easier to understand, navigate, and apply for users with all
+is to make technical information consistent and easier to understand, navigate, and apply for users with all
 kinds of levels of computing experience.
 
-By organizing content around common user questions, we can help readers understand why a topic
-matters, learn how to complete a task, and explore technical details at their own pace. Sections
-may be adjusted depending on the topic, intended audience, and purpose of the page.
+**Sections may be adjusted depending on the topic, intended audience, and purpose of the page.**
 
-## Overview
+## Purpose
 
 Start with one short paragraph of 2-4 sentences, explaining what the tool, concept, or process
 helps users accomplish. Give readers enough context to determine if the topic is relevant to
 their needs and understand its value before investing time in learning how to use it.
 
-## Quick Start
+<Card title = "TL;DR" id="tldr">
 
-Provide actionable instructions for completing the task. You may explain the process using
-sequential steps, plain language, and relevant commands within code blocks when appropriate.
+Provide actionable instructions for completing the task. **Keep this section as concise as possible.**
 
-Many users visit documentation with a specific task in mind. Providing actionable instructions
-allows them to get started without having to read through lengthy technical explanations.
+Explanations should be placed in the [Technical Background](#technical-background)
+section of the documentation.
 
-### Prerequisites
+For style consistency, use
+```
+<Card title = "TL;DR" id="tldr">
 
-Include any prerequisites users need before getting started.
+[Insert content here]
+
+</Card>
+```
+
+</Card>
+
+## Prerequisites
+
+- Include any prerequisites users need before getting started.
+- Use bullet points generously.
 
 ## Example or Try It Yourself
 
@@ -55,25 +64,49 @@ Not every user needs a detailed technical explanation to complete a task. Placin
 information after the practical instructions allows beginners to focus on getting started while
 giving more experienced or curious readers the opportunity to deepen their understanding.
 
-## Tips and Tricks / Troubleshooting
+## Troubleshooting and Tips
 
 Help readers identify and resolve problems they may encounter. Highlight common errors, explain
-their possible causes, and provide straightforward solutions. When appropriate, include example
-error messages, diagnostic commands, or links to additional support resources.
+their possible causes, and provide straightforward solutions.
+
+What you can include:
+- Example error messages
+- Diagnostic commands
+- Links to additional support resources
 
 Anticipating common difficulties helps users resolve issues independently, reduces frustration,
 and can prevent repeated support requests.
 
-## Frequently Asked Questions (FAQs)
+## FAQs
 
-Address common questions that may not be covered directly in the previous sections. Focus on
-practical concerns, misconceptions, limitations, and questions that frequently arise when using
+<details>
+<summary><strong>What should I include in an FAQ?</strong></summary>
+
+Practical concerns, misconceptions, limitations, and questions that frequently arise when using
 the tool or completing the process.
 
-Keep answers concise. Organize questions logically and link to relevant documentation when a
+</details>
+
+<details>
+<summary><strong>What style should be used for the FAQs?</strong></summary>
+
+**Keep answers concise.** Organize questions logically and link to relevant documentation when a
 more detailed explanation is needed.
 
-## Next Steps / Related Pages
+Example code block:
+```
+<details>
+<summary><strong>What should I include in an FAQ?</strong></summary>
+
+Practical concerns, misconceptions, limitations, and questions that frequently arise when using
+the tool or completing the process.
+
+</details>
+```
+
+</details>
+
+## Next Steps or Related Pages
 
 This component is generated automatically from the page's frontmatter to guide users to related
 information or next steps.
