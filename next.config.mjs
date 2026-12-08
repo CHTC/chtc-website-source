@@ -13,9 +13,11 @@ const nextConfig = {
 	images: {
 		loader: "custom",
 		// Every entry here is another generated file per source image, so keep
-		// the list to the widths the layouts actually ask for.
+		// the list to the widths the layouts actually ask for. 1920 is for the
+		// full-width banners, which look soft when a wide or high-DPI screen
+		// stretches the 1200 variant.
 		imageSizes: [96, 384],
-		deviceSizes: [640, 1200],
+		deviceSizes: [640, 1200, 1920],
 	},
 	transpilePackages: ["next-image-export-optimizer"],
 	env: {
