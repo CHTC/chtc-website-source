@@ -7,7 +7,7 @@ import StatCounter from './StatCounter';
 type College = (typeof colleges)[number];
 
 /** A column of `chtc-data-summary.json`, summed over the colleges. */
-export const sumColleges = (key: 'NumProj' | 'HTCYears' | 'HPCYears') =>
+export const sumColleges = (key: 'NumProj' | 'NumUsers' | 'HTCYears' | 'GPUYears' | 'HPCYears') =>
   colleges.reduce((total, college: College) => total + college[key], 0);
 
 /**
