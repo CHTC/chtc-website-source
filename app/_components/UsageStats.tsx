@@ -10,7 +10,7 @@ import {
   TableRow,
 } from '@mui/material';
 import MiniBarHeading from '@/components/MiniBarHeading';
-import colleges from '@/public/assets/data/chtc-data-summary.json';
+import colleges from '@/public/assets/data/chtc-data-summary-2026-10.json';
 import UsageStatsRow, { sumColleges as sum } from './UsageStatsRow';
 
 const cell = (value: number) => (value === 0 ? '–' : value.toLocaleString('en-US'));
