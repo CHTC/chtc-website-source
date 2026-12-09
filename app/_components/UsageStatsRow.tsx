@@ -8,7 +8,7 @@ type College = (typeof colleges)[number];
 
 /** A column of `chtc-data-summary.json`, summed over the colleges. */
 export const sumColleges = (key: 'NumProj' | 'NumUsers' | 'HTCYears' | 'GPUYears' | 'HPCYears') =>
-  colleges.reduce((total, college: College) => total + college[key], 0);
+  Math.round(colleges.reduce((total, college: College) => total + college[key], 0));
 
 /**
  * The four headline numbers from the last year, counting up over the
@@ -44,7 +44,7 @@ export default function UsageStatsRow() {
             <Grid key={row[0].label} container spacing={{ xs: 4, md: 2 }} justifyContent='center'>
               {row.map((stat) => (
                 <Grid key={stat.label} size={{ xs: 6, md: 4 }}>
-                  <StatCounter value={stat.value} label={stat.label} />
+                  <StatCounter value={stat.value} label={stat.label} format='full' />
                 </Grid>
               ))}
             </Grid>
