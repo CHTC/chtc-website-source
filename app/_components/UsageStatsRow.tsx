@@ -1,14 +1,14 @@
 import ExportedImage from 'next-image-export-optimizer';
-import { Box, Container, Grid } from '@mui/material';
-import colleges from '@/public/assets/data/chtc-data-summary.json';
+import { Box, Container, Grid, Stack } from '@mui/material';
+import colleges from '@/public/assets/data/chtc-data-summary-2026-10.json';
 import interactions from '@/public/assets/data/interaction-count.json';
 import StatCounter from './StatCounter';
 
 type College = (typeof colleges)[number];
 
 /** A column of `chtc-data-summary.json`, summed over the colleges. */
-export const sumColleges = (key: 'NumProj' | 'HTCYears' | 'HPCYears') =>
-  colleges.reduce((total, college: College) => total + college[key], 0);
+export const sumColleges = (key: 'NumProj' | 'NumUsers' | 'HTCYears' | 'GPUYears' | 'HPCYears' ) =>
+  Math.round(colleges.reduce((total, college: College) => total + college[key], 0));
 
 /**
  * The four headline numbers from the last year, counting up over the
@@ -17,10 +17,14 @@ export const sumColleges = (key: 'NumProj' | 'HTCYears' | 'HPCYears') =>
  * files the legacy pages fetched in the browser.
  */
 export default function UsageStatsRow() {
-  const stats = [
+  const headlineStats = [
     { label: 'Facilitator Interactions', value: interactions.InteractionCount },
-    { label: 'Projects Supported', value: sumColleges('NumProj') },
+    { label: 'Groups Supported', value: sumColleges('NumProj') },
+    { label: 'Researchers & Students', value: sumColleges('NumUsers') },
+  ];
+  const coreYearStats = [
     { label: 'HTC Core Years', value: sumColleges('HTCYears') },
+    { label: 'GPU Core Years', value: sumColleges('GPUYears') },
     { label: 'HPC Core Years', value: sumColleges('HPCYears') },
   ];
 
@@ -35,13 +39,17 @@ export default function UsageStatsRow() {
         style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0, opacity: 0.9 }}
       />
       <Container maxWidth='lg' sx={{ position: 'relative', zIndex: 1 }}>
-        <Grid container spacing={{ xs: 4, md: 2 }}>
-          {stats.map((stat) => (
-            <Grid key={stat.label} size={{ xs: 6, md: 3 }}>
-              <StatCounter value={stat.value} label={stat.label} />
+        <Stack spacing={{ xs: 4, md: 2 }}>
+          {[headlineStats, coreYearStats].map((row) => (
+            <Grid key={row[0].label} container spacing={{ xs: 4, md: 2 }} justifyContent='center'>
+              {row.map((stat) => (
+                <Grid key={stat.label} size={{ xs: 6, md: 4 }}>
+                  <StatCounter value={stat.value} label={stat.label} format='full' />
+                </Grid>
+              ))}
             </Grid>
           ))}
-        </Grid>
+        </Stack>
       </Container>
     </Box>
   );

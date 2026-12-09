@@ -10,7 +10,7 @@ import {
   TableRow,
 } from '@mui/material';
 import MiniBarHeading from '@/components/MiniBarHeading';
-import colleges from '@/public/assets/data/chtc-data-summary.json';
+import colleges from '@/public/assets/data/chtc-data-summary-2026-10.json';
 import UsageStatsRow, { sumColleges as sum } from './UsageStatsRow';
 
 const cell = (value: number) => (value === 0 ? '–' : value.toLocaleString('en-US'));
@@ -48,8 +48,9 @@ export default function UsageStats() {
             <TableHead>
               <TableRow>
                 <TableCell>College</TableCell>
-                <TableCell align='right'>Projects Supported</TableCell>
+                <TableCell align='right'>Groups Supported</TableCell>
                 <TableCell align='right'>HTC Core Years</TableCell>
+                <TableCell align='right'>GPU Years</TableCell>
                 <TableCell align='right'>HPC Core Years</TableCell>
               </TableRow>
             </TableHead>
@@ -65,6 +66,7 @@ export default function UsageStats() {
                   </TableCell>
                   <TableCell align='right'>{cell(college.NumProj)}</TableCell>
                   <TableCell align='right'>{cell(college.HTCYears)}</TableCell>
+                  <TableCell align='right'>{cell(college.GPUYears)}</TableCell>
                   <TableCell align='right'>{cell(college.HPCYears)}</TableCell>
                 </TableRow>
               ))}
@@ -77,6 +79,7 @@ export default function UsageStats() {
                 <TableCell>Total</TableCell>
                 <TableCell align='right'>{cell(sum('NumProj'))}</TableCell>
                 <TableCell align='right'>{cell(sum('HTCYears'))}</TableCell>
+                <TableCell align='right'>{cell(sum('GPUYears'))}</TableCell>
                 <TableCell align='right'>{cell(sum('HPCYears'))}</TableCell>
               </TableRow>
             </TableBody>
