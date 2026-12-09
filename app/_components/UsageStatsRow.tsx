@@ -20,7 +20,7 @@ export default function UsageStatsRow() {
   const headlineStats = [
     { label: 'Facilitator Interactions', value: interactions.InteractionCount },
     { label: 'Groups Supported', value: sumColleges('NumProj') },
-    { label: 'Unique Users', value: sumColleges('NumUsers') },
+    { label: 'Researchers & Students', value: sumColleges('NumUsers') },
   ];
   const coreYearStats = [
     { label: 'HTC Core Years', value: sumColleges('HTCYears') },

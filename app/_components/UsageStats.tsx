@@ -48,7 +48,7 @@ export default function UsageStats() {
             <TableHead>
               <TableRow>
                 <TableCell>College</TableCell>
-                <TableCell align='right'>Projects Supported</TableCell>
+                <TableCell align='right'>Groups Supported</TableCell>
                 <TableCell align='right'>HTC Core Years</TableCell>
                 <TableCell align='right'>HPC Core Years</TableCell>
               </TableRow>
