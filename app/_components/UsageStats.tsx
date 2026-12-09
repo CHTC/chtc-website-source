@@ -49,8 +49,9 @@ export default function UsageStats() {
               <TableRow>
                 <TableCell>College</TableCell>
                 <TableCell align='right'>Groups Supported</TableCell>
-                <TableCell align='right'>HTC Core Years</TableCell>
-                <TableCell align='right'>HPC Core Years</TableCell>
+                <TableCell align='right'>HTC Core Hours</TableCell>
+                <TableCell align='right'>GPU Hours</TableCell>
+                <TableCell align='right'>HPC Core Hours</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -64,8 +65,9 @@ export default function UsageStats() {
                     )}
                   </TableCell>
                   <TableCell align='right'>{cell(college.NumProj)}</TableCell>
-                  <TableCell align='right'>{cell(college.HTCYears)}</TableCell>
-                  <TableCell align='right'>{cell(college.HPCYears)}</TableCell>
+                  <TableCell align='right'>{cell(college.HTCHours)}</TableCell>
+                  <TableCell align='right'>{cell(college.GPUHours)}</TableCell>
+                  <TableCell align='right'>{cell(college.HPCHours)}</TableCell>
                 </TableRow>
               ))}
               <TableRow
@@ -76,8 +78,9 @@ export default function UsageStats() {
               >
                 <TableCell>Total</TableCell>
                 <TableCell align='right'>{cell(sum('NumProj'))}</TableCell>
-                <TableCell align='right'>{cell(sum('HTCYears'))}</TableCell>
-                <TableCell align='right'>{cell(sum('HPCYears'))}</TableCell>
+                <TableCell align='right'>{cell(sum('HTCHours'))}</TableCell>
+                <TableCell align='right'>{cell(sum('HTCHours'))}</TableCell>
+                <TableCell align='right'>{cell(sum('HPCHours'))}</TableCell>
               </TableRow>
             </TableBody>
           </Table>
