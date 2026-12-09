@@ -128,25 +128,10 @@
     "HPCHours": 0,
     "HTCYears": 118.92,
     "HPCYears": 0.0,
-    "CollegeURL": "",
+    "CollegeURL": "https://morgridge.org/",
     "GPUHours": 103796,
     "GPUYears": 11.85,
     "NumHTCJobs": 90426,
-    "NumHPCJobs": 0
-  },
-  {
-    "College": "Off-Campus Collaborations",
-    "NumUsers": 9,
-    "NumProj": 4,
-    "NumDep": 1,
-    "HTCHours": 7288,
-    "HPCHours": 0,
-    "HTCYears": 0.83,
-    "HPCYears": 0.0,
-    "CollegeURL": "",
-    "GPUHours": 11,
-    "GPUYears": 0.0,
-    "NumHTCJobs": 17650,
     "NumHPCJobs": 0
   },
   {
@@ -192,6 +177,21 @@
     "GPUHours": 37453,
     "GPUYears": 4.28,
     "NumHTCJobs": 943611,
+    "NumHPCJobs": 0
+  },
+  {
+    "College": "Off-Campus Collaborations",
+    "NumUsers": 9,
+    "NumProj": 4,
+    "NumDep": 1,
+    "HTCHours": 7288,
+    "HPCHours": 0,
+    "HTCYears": 0.83,
+    "HPCYears": 0.0,
+    "CollegeURL": "",
+    "GPUHours": 11,
+    "GPUYears": 0.0,
+    "NumHTCJobs": 17650,
     "NumHPCJobs": 0
   }
 ]
