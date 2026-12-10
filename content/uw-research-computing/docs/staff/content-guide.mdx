@@ -1,0 +1,130 @@
+---
+title: Content Guide
+description: A standard structure for documentation on the CHTC website, with the purpose of each section and what to put in it.
+sidebar:
+  - staff
+noindex: true
+---
+
+This document outlines a structure for organizing documentation on the CHTC website. The goal
+is to make technical information consistent and easier to understand, navigate, and apply for users with all
+kinds of levels of computing experience.
+
+**Sections may be adjusted depending on the topic, intended audience, and purpose of the page.**
+
+## Purpose
+
+Start with one short paragraph of 2-4 sentences, explaining what the tool, concept, or process
+helps users accomplish. Give readers enough context to determine if the topic is relevant to
+their needs and understand its value before investing time in learning how to use it.
+
+<Card title = "TL;DR" id="tldr">
+
+Provide actionable instructions for completing the task. **Keep this section as concise as possible.**
+
+Explanations should be placed in the [Technical Background](#technical-background)
+section of the documentation.
+
+For style consistency, use
+```
+<Card title = "TL;DR" id="tldr">
+
+[Insert content here]
+
+</Card>
+```
+
+</Card>
+
+## Prerequisites
+
+- Include any prerequisites users need before getting started.
+- Use bullet points generously.
+
+## Example or Try It Yourself
+
+Choose the section title based on the type of content:
+
+- **Example**: Use when demonstrating how a concept or process works in practice.
+- **Try It Yourself**: Use when providing a hands-on exercise that users can follow.
+
+Whenever possible, include sample files, commands, expected outputs, and clear instructions that
+require minimal setup.
+
+Examples help readers understand concepts in practice, while hands-on exercises reinforce
+learning and give users confidence that they can complete tasks independently!
+
+## Technical Background
+
+Explain the underlying technical concepts behind the process. Provide additional details about
+how the tool or process works, including relevant terminology, mechanisms, or computing
+concepts. Link to more advanced resources when appropriate.
+
+Not every user needs a detailed technical explanation to complete a task. Placing this
+information after the practical instructions allows beginners to focus on getting started while
+giving more experienced or curious readers the opportunity to deepen their understanding.
+
+## Troubleshooting and Tips
+
+Help readers identify and resolve problems they may encounter. Highlight common errors, explain
+their possible causes, and provide straightforward solutions.
+
+What you can include:
+- Example error messages
+- Diagnostic commands
+- Links to additional support resources
+
+Anticipating common difficulties helps users resolve issues independently, reduces frustration,
+and can prevent repeated support requests.
+
+## FAQs
+
+<details>
+<summary><strong>What should I include in an FAQ?</strong></summary>
+
+Practical concerns, misconceptions, limitations, and questions that frequently arise when using
+the tool or completing the process.
+
+</details>
+
+<details>
+<summary><strong>What style should be used for the FAQs?</strong></summary>
+
+**Keep answers concise.** Organize questions logically and link to relevant documentation when a
+more detailed explanation is needed.
+
+Example code block:
+```
+<details>
+<summary><strong>What should I include in an FAQ?</strong></summary>
+
+Practical concerns, misconceptions, limitations, and questions that frequently arise when using
+the tool or completing the process.
+
+</details>
+```
+
+</details>
+
+## Next Steps or Related Pages
+
+This component is generated automatically from the page's frontmatter to guide users to related
+information or next steps.
+
+Use the `related_pages` field and list the path of each guide you want to link to, such as
+`/uw-research-computing/gpu-jobs/`, or its file name, such as `gpu-jobs`. These entries
+determine which guides appear in the component and in what order.
+
+To use a different heading, such as "Next steps" or "See also", add the `related_pages_heading`
+field with the text you want.
+
+```yaml
+---
+title: Use GPUs
+description: How to request GPUs on the HTC system.
+related_pages:
+  - /uw-research-computing/htc-job-file-transfer/
+  - gpu-lab
+related_pages_heading: Next steps
+---
+```

@@ -141,7 +141,7 @@ links, images, tables, fenced code and blockquotes.
 
 Each heading gets an `id` made from its text, so `[link](#headings-and-the-table-of-contents)`
 jumps to this one. The "On this page" list beside every guide is generated from the top two
-heading levels. There is nothing to write or keep in sync.
+heading levels. A `<Card id="...">` also adds its title to the list and anchors it for links.
 
 ### Links
 
@@ -384,7 +384,8 @@ Morgridge Hall, Room 6631.
 
 ### Cards
 
-`<Cards>` is a grid of `<Card>`s, each with an optional icon image and a title.
+`<Cards>` is a grid of `<Card>`s, each with an optional icon image and a title. Add an `id`
+to a card to make its title an anchor and include it in the "On this page" table of contents.
 
 ```markdown
 <Cards>
