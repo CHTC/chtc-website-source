@@ -4,6 +4,9 @@ description: GPUs (Graphical Processing Units) are a special kind of computer pr
 sidebar:
   - htc
 category: Special use cases
+related_pages:
+  - /uw-research-computing/htc-interactive-gpu-jobs/
+  - /uw-research-computing/machine-learning-htc/
 ---
 
 # Overview
@@ -18,36 +21,6 @@ designed explicitly to run on GPUs using special libraries like CUDA*.
 For researchers who have problems that are well-suited to GPU
 processing, it is possible to run jobs that use GPUs in CHTC. Read on to
 determine:
-
-
-<Tip header="📢 Interactive GPU policy starting April 22, 2026">
-
-`condor_ssh_to_job` will be unavailable for jobs running on CHTC’s shared GPU machines.
-
-<details>
-<summary>What’s staying the same</summary>
-<ul>
-<li>If your group has owned or prioritized access to GPUs, you can still to connect to running jobs on said GPUs using <code>condor_ssh_to_job</code>.</li>
-<li>All users can still submit interactive GPU jobs using the <code>condor_submit -i command</code>.</li>
-</ul>
-</details> 
-
-<details>
-<summary>Why we are making the change</summary>
-<ul><li>Some users have been using the <code>condor_ssh_to_job</code> functionality to submit long-running sleep jobs, then connect periodically to run interactive commands while leaving the GPU unused for long periods of time. This usage pattern by others limits YOUR throughput, particularly for high-end GPUs, so we are removing this functionality from our shared use GPUs. </li></ul>
-</details>
-
-<details>
-<summary>What you can do</summary>
-<ul>
-<li>You can <a href="/uw-research-computing/htc-interactive-gpu-jobs/">run interactive jobs on general use GPUs</a>.</li>
-<li>Check-in on the output of your jobs while they are running by using <code>condor_tail</code>. <a href="/uw-research-computing/htc-monitor-jobs/">See our documentation</a>.</li>
-</ul>
-</details>
-
-If you have questions or comments specifically about this change in policy, please fill out our [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSe9yJNyuZcI9j8m4VR8JbZf6Zj3hO4wNbkydd6he2vEtwYJNQ/viewform?usp=preview).
-
-</Tip>
 
 # A. Available GPUs
 
@@ -346,7 +319,3 @@ our [Docker guide](/uw-research-computing/docker-jobs/) for how to use Docker in
 Currently we recommend using 
 ["nvidia/cuda" containers with a tag beginning with "12.1.1-devel"](https://hub.docker.com/r/nvidia/cuda/tags?page=1&name=12.1.1-devel)
 for best integration with our system.
-
-# Related Pages
-- [Interactive GPU Jobs](/uw-research-computing/htc-interactive-gpu-jobs/)
-- [Machine learning jobs](/uw-research-computing/machine-learning-htc/)

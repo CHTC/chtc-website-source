@@ -66,6 +66,14 @@ const FAQS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: 'What scale of computing can I do on CHTC?',
+    answer: (
+      <>
+        You can run at various scales, ranging from laptop-sized tests, to workflows with millions of jobs, to large-scale, multinode simulations. If you have any computing needs beyond the desktop, talk to us or apply for an account.
+      </>
+    ),
+  },
+  {
     question: 'Do I need to know how to code to use CHTC?',
     answer: (
       <>
@@ -85,7 +93,7 @@ const FAQS: { question: string; answer: React.ReactNode }[] = [
         CHTC services are available at <strong>no cost</strong> to UW-Madison researchers, their
         projects, and approved collaborators. There is no ceiling to use CHTC shared computing
         resources. For start-up packages, purchasing hardware, or other special needs, see our{' '}
-        <Link href='/faculty-resources/'>Faculty Resources</Link>.
+        <Link href='faculty-resources'>Faculty Resources</Link>.
       </>
     ),
   },
@@ -103,8 +111,8 @@ export default async function Page() {
       {/* Banner */}
       <Box sx={{ position: 'relative', height: { xs: 280, md: 500 }, overflow: 'hidden' }}>
         <ExportedImage
-          src='/images/Emile_Working.jpg'
-          alt='Emile working in the server room'
+          src='/images/20260417_Morgridge_1476.jpg'
+          alt='Three people looking at a computer monitor in a server room.'
           fill
           priority
           sizes='100vw'
@@ -178,13 +186,17 @@ export default async function Page() {
         <PageTitle component='h2'>Who We Are</PageTitle>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
           We are the University of Wisconsin-Madison&apos;s core computational service provider for
-          large scale computing. CHTC services are open to UW-Madison staff, students, faculty, and
-          external collaborators.
+          research computing. CHTC services are open to UW-Madison staff, students,
+          faculty, and external collaborators at no-cost.
         </Typography>
         <Typography paragraph sx={{ lineHeight: 1.7 }}>
-          We offer both a High Throughput Computing system and a High Performance Computing cluster.
-          Access to CPUs/GPUs, high-memory servers, data storage capacity, as well as personalized
-          consultations and classroom support, are provided at no-cost.
+          CHTC operates a <Link href='/htc'>High Throughput Computing</Link> system and a High
+          Performance Computing cluster, providing users with access to CPUs/GPUs, high-memory servers,
+          and data storage capacity for active calculations.
+        </Typography>
+        <Typography paragraph sx={{ lineHeight: 1.7 }}>
+          In addition to compute resources, we provide research computing support through our <Link href='/uw-research-computing/facilitation-team'>Facilitation Team</Link>,
+          who are dedicated to helping all users become proficient via office hours, trainings, consultations, and more.
         </Typography>
 
         <PageTitle component='h2'>Frequently Asked Questions</PageTitle>

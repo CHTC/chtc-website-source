@@ -1,7 +1,8 @@
 // Compiles every research-computing document the way the site does, so a
-// bad frontmatter field, MDX syntax error or unknown component (neither a
-// standard one nor imported) is reported for all documents at once instead of
-// stopping `next build` at the first one.
+// bad frontmatter field, `related_pages` entry that names no guide, MDX
+// syntax error or unknown component (neither a standard one nor imported) is
+// reported for all documents at once instead of stopping `next build` at the
+// first one.
 //
 //   npx tsx scripts/check-docs.mts
 import fs from 'fs';
@@ -9,7 +10,7 @@ import path from 'path';
 import { compile, createProcessor, type CompileOptions } from '@mdx-js/mdx';
 import { VFile } from 'vfile';
 import { mdxOptions } from '../mdx-options.mjs';
-import { docHeadings, getDocs } from '../app/uw-research-computing/_lib/docs';
+import { docHeadings, getDocs, relatedPages } from '../app/uw-research-computing/_lib/docs';
 import { docComponents } from '../app/uw-research-computing/_components/docComponents';
 
 type PluginSpec = string | [string, unknown];
@@ -94,6 +95,7 @@ for (const doc of docs) {
   const file = path.join(docsDir, `${doc.file}.mdx`);
   const value = fs.readFileSync(file, 'utf8');
   try {
+    relatedPages(doc); // throws on an entry that names no guide
     const unknown = unknownComponents(value);
     if (unknown.length) {
       failures += 1;

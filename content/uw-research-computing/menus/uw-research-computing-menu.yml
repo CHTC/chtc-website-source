@@ -27,16 +27,10 @@ nav_items:
       - url: "https://community.chtc.wisc.edu/"
         name: CHTC Community Forum
       - url: /uw-research-computing/bioinformatics-cafe
-        name: Bioinformatics Cafe
-      - url: /uw-research-computing/gpu-lab.html
-        name: CHTC GPU Lab
-      - url: "https://htcondor.org/manual/"
-        name: HTCondor Project
-      - url: http://www.neos-server.org/
-        name: NEOS Optimization Service
-      - url: http://www.osg-htc.org/
-        name: OSG Consortium
-      - url: http://wid.wisc.edu/
-        name: WID (Wisconsin Institute for Discovery)
+        name: Bioinformatics Café
+      - url: /uw-research-computing/faculty-resources/
+        name: Resources for Faculty
+      - url: /uw-research-computing/national-resources/
+        name: National Resources
 
 

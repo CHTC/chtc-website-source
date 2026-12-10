@@ -198,7 +198,15 @@ export function docComponents(): MDXComponents {
       </Typography>
     ),
     a: ({ children, href, className, id, title, target }) => (
-      <Link href={href ?? '#'} className={className} id={id} title={title} target={target}>
+      // Plain anchor so `hashchange` fires.
+      <Link
+        href={href ?? '#'}
+        {...(href?.startsWith('#') && { component: 'a' })}
+        className={className}
+        id={id}
+        title={title}
+        target={target}
+      >
         {children}
       </Link>
     ),

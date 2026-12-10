@@ -4,6 +4,10 @@ description: In order to run jobs on the High Throughput Computing (HTC) system,
 sidebar:
   - htc
 category: Software
+related_pages:
+  - /uw-research-computing/apptainer-htc/
+  - /uw-research-computing/docker-jobs/
+  - /uw-research-computing/apptainer-hpc/
 ---
 
 <div id="top"></div>
@@ -200,10 +204,3 @@ As long as you have the container image file, you can use Apptainer to run your 
 On the HTC system, you can provide the name of your Apptainer file in your submit file,
 and HTCondor will use a copy of it to create the software environment for executing your job.
 You can use Apptainer to build the container image file on CHTC servers, so there is no need to install the container software on your own computer.
-
-
-## Related Pages
-
-- [Use Custom Software in Jobs Using Apptainer](/uw-research-computing/apptainer-htc/)
-- [Running HTC Jobs Using Docker Containers](/uw-research-computing/docker-jobs/)
-- [Using Apptainer Containers on HPC](/uw-research-computing/apptainer-hpc/)

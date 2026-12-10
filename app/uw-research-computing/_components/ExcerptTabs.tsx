@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Box, Link, Paper, Tab, Tabs } from '@mui/material';
 
 export interface ExcerptTab {
@@ -20,6 +20,27 @@ export interface ExcerptTab {
  */
 const ExcerptTabs = ({ tabs, panels }: { tabs: ExcerptTab[]; panels: ReactNode[] }) => {
   const [selected, setSelected] = useState(0);
+  const hashTarget = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const openHashTab = () => {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const panel = target?.closest('[role=tabpanel][hidden]');
+      const index = tabs.findIndex((tab) => panel?.id === `excerpt-panel-${tab.id}`);
+      if (index < 0) return;
+      hashTarget.current = target;
+      setSelected(index);
+    };
+    openHashTab();
+    window.addEventListener('hashchange', openHashTab);
+    return () => window.removeEventListener('hashchange', openHashTab);
+  }, [tabs]);
+
+  useEffect(() => {
+    if (!hashTarget.current || hashTarget.current.closest('[hidden]')) return;
+    hashTarget.current.scrollIntoView();
+    hashTarget.current = null;
+  }, [selected]);
 
   return (
     <Paper variant='outlined' sx={{ my: 3, overflow: 'hidden' }}>

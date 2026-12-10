@@ -5,6 +5,11 @@ sidebar:
   - htc
 category: Software
 alt_title: Use Software Installed in a Docker Container
+related_pages:
+  - /uw-research-computing/docker-build/
+  - /uw-research-computing/docker-test/
+  - /uw-research-computing/apptainer-htc/
+  - /uw-research-computing/software-overview-htc/
 ---
 
 Linux containers are a way to build a self-contained environment that
@@ -136,10 +141,3 @@ If you want to test your jobs or container, you have two options:
     </Terminal>
 
     This should start a session inside the indicated Docker container and connect you to it using ssh. Type `exit` to end the interactive job. *Note*: Files generated during your interactive job with Docker will not be transfered back to the submit node.  If you have a directory on `staging`, you can transfer the files there instead; if you have questions about this, please contact a facilitator. 
-
-## Related Pages
-
-- [Build a Docker Container Image](/uw-research-computing/docker-build/)
-- [Explore and Test Docker Containers](/uw-research-computing/docker-test/)
-- [Use Custom Software in Jobs Using Apptainer](/uw-research-computing/apptainer-htc/)
-- [Overview: How to Use Software](/uw-research-computing/software-overview-htc/)

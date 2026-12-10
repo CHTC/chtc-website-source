@@ -62,7 +62,7 @@ The site moved from Jekyll to Next.js in October 2026. The content you used to e
 | `images/` | `public/images/` (URLs are still `/images/...`) |
 | `fellowships/index.md`, `_data/fellowships/*` | `content/fellowships/program.md`, `content/fellowships/reports/<year>/` |
 | `_data/main-menu.yml` | the `pages` array in `app/layout.tsx` |
-| Top-level pages (`htc.md`, `talk-to-us.md`, `faculty-resources.md`, …) | `app/<name>/page.mdx` or `app/<name>/page.tsx` |
+| Top-level pages (`htc.md`, `talk-to-us.md`, …) | `app/<name>/page.mdx` or `app/<name>/page.tsx` |
 | `staff/docs/*.md` | `content/uw-research-computing/docs/staff/*.mdx` (internal, `noindex`) |
 | `_news`, `_events`, `_presentations`, `staff-list` submodules | gone; fetched at build from `CHTC/Articles`, `CHTC/Events`, `CHTC/Presentations`, `CHTC/staff-list` |
 | `_includes/`, `_layouts/`, `_sass/` | React components in `components/` and `app/uw-research-computing/_components/`, theme in `app/theme.ts`, `app/globals.css` |
@@ -99,6 +99,8 @@ Frontmatter is validated at build (`app/uw-research-computing/_lib/docs.ts`); an
 | `sidebar` | `[htc]`, `[hpc]` or `[htc, hpc]`: which guide sidebars the page shows. Leave out for a standalone page. |
 | `category`, `order` | Where the guide sits among the guides (informational). |
 | `width` | `narrow` for long-form prose. |
+| `related_pages` | Guides shown as cards at the end of the page, each by path (`/uw-research-computing/gpu-jobs/`) or file name (`gpu-jobs`). Each card shows the guide's `title` and the start of its `description`. |
+| `related_pages_heading` | The heading above the cards defaults to `Related pages`. To customize it, set `related_pages_heading` to your preferred title, e.g. `Next steps`. |
 | `software`, `software_icon`, `basic_scripting`, `icon`, `alt_title` | Used by the software overview and basic-scripting tabs. |
 
 A page's excerpt (shown on those tabs) is everything before a `{/* more */}` line, or its first paragraph.
@@ -174,7 +176,7 @@ What is different: every `.jpg`, `.png`, `.webp` and `.avif` under `public/image
 
 ### Editing a top-level page (MDX)
 
-The hand-written pages that used to be markdown at the repo root (`htc.md`, `approach.md`, `talk-to-us.md`, `faculty-resources.md`, `research-facilitation.md`, `icon_credits.md`) are now `app/<name>/page.mdx`. MDX is markdown that can also contain React components, and this is the biggest change in editing experience.
+The hand-written pages that used to be markdown at the repo root (`htc.md`, `approach.md`, `talk-to-us.md`, `research-facilitation.md`, `icon_credits.md`) are now `app/<name>/page.mdx`. MDX is markdown that can also contain React components, and this is the biggest change in editing experience.
 
 Looking at `app/htc/page.mdx`:
 

@@ -45,7 +45,17 @@ const Frontmatter = z.strictObject({
   software_icon: z.string().optional(),
   /** Basic-scripting pages: shown as tabs on the basic-scripting guide. */
   basic_scripting: z.boolean().optional(),
+  /** Account-request pages: shown as tabs on the account request form page */
+  account_request: z.boolean().optional(),
   icon: z.string().optional(),
+  /**
+   * Guides shown as cards at the end of the page, each by its
+   * path (`/uw-research-computing/gpu-jobs/`) or file name (`gpu-jobs`);
+   * see `relatedPages`.
+   */
+  related_pages: z.array(z.string().min(1)).optional(),
+  /** The heading above those cards, such as `Next steps`; `Related pages` without it. */
+  related_pages_heading: z.string().min(1).optional(),
 });
 
 export type DocFrontmatter = z.infer<typeof Frontmatter>;
@@ -199,6 +209,44 @@ function docAt(url: string): Doc | undefined {
   docsByPath ??= new Map(getDocs().map((doc) => [doc.path, doc]));
   const bare = url.split(/[?#]/)[0];
   return docsByPath.get(bare.endsWith('/') ? bare : `${bare}/`);
+}
+
+/* Related pages -------------------------------------------------------------- */
+
+export interface RelatedPage {
+  href: string;
+  title: string;
+  /** The guide's `description`. */
+  excerpt: string;
+}
+
+/** Links written as full URLs to this site are read as paths. */
+const SITE_ORIGIN = /^https?:\/\/chtc\.cs\.wisc\.edu(?=\/)/i;
+
+/**
+ * The guides a document's `related_pages` names, in order. Each entry is a
+ * guide's path, with or without the trailing slash, `.html` or an anchor, or
+ * its file name below `docs/` (`gpu-jobs`, `staff/doc-components`). An entry
+ * that names no guide is a build error.
+ */
+export function relatedPages(doc: Doc): RelatedPage[] {
+  return resolveRelatedPages(doc.data.related_pages ?? [], `docs/${doc.file}.mdx`);
+}
+
+/** `related_pages` entries as cards; `source` names where they came from in an error. */
+export function resolveRelatedPages(entries: string[], source: string): RelatedPage[] {
+  return entries.map((entry) => {
+    const ref = entry.trim().replace(SITE_ORIGIN, '').replace(/\.mdx(?=$|#)/, '');
+    const href = /^[a-z][a-z0-9+.-]*:/i.test(ref) ? undefined : normalizeUrl(ref);
+    const target = href ? docAt(href) : undefined;
+    if (!href || !target) {
+      throw new Error(
+        `Invalid related_pages entry "${entry}" in ${source}: it is not a guide. ` +
+          `Give a guide's path, such as /uw-research-computing/gpu-jobs/, or its file name, such as gpu-jobs.`
+      );
+    }
+    return { href, title: target.data.title, excerpt: target.data.description };
+  });
 }
 
 /** True when a guide appears in more than one sidebar. */
