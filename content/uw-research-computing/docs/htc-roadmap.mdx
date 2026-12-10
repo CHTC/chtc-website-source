@@ -4,19 +4,23 @@ description: This roadmap shows the main steps for getting started on CHTC's HTC
 sidebar:
   - htc
 category: Get started
+related_pages:
+  - /uw-research-computing/basic-shell-commands/
+  - /uw-research-computing/htcondor-quick-ref/
+  - /uw-research-computing/get-help/
 ---
 
 This roadmap shows the main steps for getting started on CHTC's HTC system. Use this page as a starting point, review key concepts, and find links to more detailed guides.
 
 Whether you are preparing to use CHTC for the first time or reviewing a specific part of the process, this page can help you find the right next step.
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-steps.jpg" alt="Path showing the eight steps to get started with CHTC." width="850px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-steps.png" alt="Path showing the eight steps to get started with CHTC." width="850px" /></p>
 
 ## Step One: Introduction to the High Throughput Computing Strategy
 
 Like nearly all large-scale compute systems, users of both CHTC's High Throughput and High Performance systems prepare their computational work and submit them as tasks called jobs. These jobs run on execution points, which are the computers that perform the work.
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-workflow.jpg" alt="The process of submitting a job including the access point, job queue, and execution points." width="900px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-workflow.png" alt="The process of submitting a job including the access point, job queue, and execution points." width="900px" /></p>
 
 **Terminology:**
 
@@ -60,7 +64,7 @@ High Throughput Computing systems specialize in running tens to millions of smal
 It is important to keep this distinction in mind when setting up your jobs. On the HTC system, smaller jobs that request fewer resources (CPU, memory, and disk) are generally easier to find a slot to run on, so they start more quickly, and you can have many of them running at the same time.
 
 
-<Tip header="💡 Run smaller jobs when possible!">
+<Tip header="💡 Run smaller jobs when possible!" color="yellow">
 
 Rather than submitting **one large job**, consider splitting your workflow into **multiple smaller, independent jobs whenever possible**. This often leads to faster scheduling and more efficient use of HTC resources.
 <p style={{ textAlign: 'center' }}><img src="/images/roadmap-split-workflows.jpg" alt="On the left, there is a complete puzzle representing one large job. On the right, those same puzzle pieces are seperated representing multiple small jobs." width="500px" /></p>
@@ -80,9 +84,13 @@ Before you can submit jobs, you need access to a CHTC account. If you have not r
 
 To use CHTC, you first log in to an **access point**. An access point, also called a submit server, is the computer you connect to before your jobs run. It is where you prepare your files, write your submit instructions, and send your jobs to HTCondor.
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-path-to-access-point.jpg" alt="Steps to access point" width="750px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-path-to-access-point.png" alt="Steps to access point" width="750px" /></p>
+
+<Tip header="🔐 Before you log in" color="yellow">
 
 For security purposes, every CHTC user is required to be connected to either a University of Wisconsin internet network or campus VPN and to use two-factor authentication when logging in.
+
+</Tip>
 
 See how to <a href="/uw-research-computing/connecting/">💻 Log In to CHTC Resources</a>.
 
@@ -96,7 +104,7 @@ Each task you submit to the system is called a **job**.
 
 A job is the full set of instructions and files needed to run a piece of work. This can include the **command or script, input files, software, and instructions for where to save output files, error messages, or log files**.
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-job-components.jpg" alt="Components of a job including software environment, command or script, input/output files, standard output/error, resource requirement." width="900px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-job-components.png" alt="Components of a job including software environment, command or script, input/output files, standard output/error, resource requirement." width="900px" /></p>
 
 Jobs are submitted to **HTCondor**, the system that manages where and when jobs run. **HTCondor is a job scheduler**.
 
@@ -132,7 +140,7 @@ For most users, we recommend using a **container.**
 
 A **software container** packages your software with the operating system, tools, and settings it needs to run into a portable object. When your job runs, it launches inside of the container with the software environment that you've set up. This ensures that your jobs can run on almost any machine, no matter which operating system or libraries the machines have installed, because your container has the tools your jobs need.
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-containers.jpg" alt="Icons for $PATH, libraries, software, code are packaged into a box representing a container." width="800px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-containers.png" alt="Icons for $PATH, libraries, software, code are packaged into a box representing a container." width="800px" /></p>
 
 <p style={{ textAlign: 'center' }}><em>Containers keep everything together so it is easier to move and run!</em></p>
 
@@ -170,7 +178,7 @@ There are two primary storage locations: <code>/home</code> and <code>/staging</
 
 <code>/home</code> is more efficient at handling "small" files, while <code>/staging</code> is more efficient at handling "large" files. For more information on what is considered "small" and "large" data files and to learn how to use files stored in these locations for jobs, visit our <a href="/uw-research-computing/htc-job-file-transfer/">📁 HTC Data guide</a> . 
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-upload-data.jpg" alt="Data from your computer, GitHub, Globus, ResearchDrive, or other sources is uploaded to CHTC, then stored in /home for smaller files or /staging for larger files." width="800px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-upload-data.png" alt="Data from your computer, GitHub, Globus, ResearchDrive, or other sources is uploaded to CHTC, then stored in /home for smaller files or /staging for larger files." width="800px" /></p>
 
 **Transfer your Files to CHTC**
 
@@ -183,7 +191,7 @@ The best way to move your data depends on where your files are stored and how yo
 - <a href="/uw-research-computing/globus/">Using Globus to Transfer Files to and from CHTC</a>
 - <a href="/uw-research-computing/github-remote-access/">Remotely Access a Private GitHub Repository</a>
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-transfer-data.jpg" alt="Data can move to CHTC from your computer, ResearchDrive, GitHub, or Globus using different transfer tools, then be saved in /home or /staging." width="800px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-transfer-data.png" alt="Data can move to CHTC from your computer, ResearchDrive, GitHub, or Globus using different transfer tools, then be saved in /home or /staging." width="800px" /></p>
 
 ## Step Six: Run Test Jobs
 
@@ -195,7 +203,7 @@ Start with **one test job** first. After it finishes, check the files HTCondor c
 
 HTCondor creates several files that can help you review what happened when your test job ran:
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-output-files.jpg" alt="Icons and descriptions for .log, .out, and .err files." width="600px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-output-files.png" alt="Icons and descriptions for .log, .out, and .err files." width="600px" /></p>
 
 - The <code>.log</code> file shows information about how the job ran and resources used.
 - The <code>.out</code> file shows the text your code printed while it was running.
@@ -213,15 +221,21 @@ When the small batch finishes, review the output files and [check your available
 
 > If the test jobs finish successfully and your quota is large enough, you are ready to submit your full workflow!
 
+<Tip header="🛑 Test jobs failed?">
+
 If your test jobs **do not** run successfully, do not submit your full workflow yet. First, check your <code>.log</code>, <code>.out</code>, and <code>.err</code> files to understand what happened. You should also check whether your jobs were placed on hold by using <code>condor_q jobID -hold</code>.
 
 Fix any issues before submitting more jobs. This helps prevent the same problem from happening across your full workflow.
+
+</Tip>
 
 If you are not sure what went wrong or need help troubleshooting, contact the <a href="/uw-research-computing/get-help/">💬 CHTC Facilitation team</a> for assistance.
 
 ## Step Seven: Access More Compute Capacity
 
 After your test jobs run successfully, you may be ready to run more jobs or use GPUs. If your workflow needs more compute capacity than CHTC can provide locally, you may be able to access additional CPUs or GPUs outside of CHTC.
+
+<Tip header="📋 Is this a good fit?" color="blue">
 
 This may be a good option if your jobs:
 
@@ -230,6 +244,8 @@ This may be a good option if your jobs:
 - Do not require CHTC modules
 
 If your jobs meet these requirements, you may be able to have more jobs running at the same time.
+
+</Tip>
 
 To use this additional capacity, your jobs may run on hardware that CHTC does not own. Instead, your jobs will "backfill" on resources owned by research groups, UW-Madison departments and organizations, and a national scale compute system: the OSG's Open Science Pool. This allows researchers to access capacity beyond what CHTC can provide.
 
@@ -254,7 +270,7 @@ Because of this, you should always keep copies of important scripts and input fi
 - ResearchDrive
 - Another backed up storage system
 
-<p style={{ textAlign: 'center' }}><img src="/images/roadmap-data-lifecycle.jpg" alt="Diagram for a data lifecycle including upload data, run analysis, generate results, download and archive results, remove data from CHTC, and make space for the next project." width="500px" /></p>
+<p style={{ textAlign: 'center' }}><img src="/images/roadmap-data-lifecycle.png" alt="Diagram for a data lifecycle including upload data, run analysis, generate results, download and archive results, remove data from CHTC, and make space for the next project." width="500px" /></p>
 
 <p style={{ textAlign: 'center' }}><em>This lifecycle shows how data should move through CHTC.</em></p>
 
