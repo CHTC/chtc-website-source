@@ -159,13 +159,14 @@ An icon, a title with a red bar above it, and some text. Put it in [`Cards`](#ca
 
 - `title` (required): the card's heading.
 - `icon`: an image path, usually from `/uw-research-computing/guide-icons/`.
+- `id`: an optional anchor for the title; anchored card titles appear in the "On this page" table of contents.
 
 Used in [Welcome to the CHTC GPU Lab](/uw-research-computing/gpu-lab/).
 
 ```markdown
 <Cards>
 
-<Card icon="/uw-research-computing/guide-icons/noun_gpu_2528527.png" title="Hardware">
+<Card id="hardware" icon="/uw-research-computing/guide-icons/noun_gpu_2528527.png" title="Hardware">
 
 A pool of shared GPU servers managed by CHTC.
 
@@ -176,7 +177,7 @@ A pool of shared GPU servers managed by CHTC.
 
 <Cards>
 
-<Card icon="/uw-research-computing/guide-icons/noun_gpu_2528527.png" title="Hardware">
+<Card id="hardware" icon="/uw-research-computing/guide-icons/noun_gpu_2528527.png" title="Hardware">
 
 A pool of shared GPU servers managed by CHTC.
 
