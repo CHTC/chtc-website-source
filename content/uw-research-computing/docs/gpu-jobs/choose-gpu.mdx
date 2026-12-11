@@ -17,7 +17,7 @@ A few important definitions:
 - **GPU memory (VRAM):** The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
 - **Disk:** Storage space for your input files, outputs, containers, and model files while your job runs.
 
-## Chose your CPU, memory, and disk requests
+## Choose your CPU, memory, and disk requests
 
 **CPUs:** GPU code often requires at least one CPU core to load data onto the GPU, coordinate work within a program, and handle preprocessing. Keeping a GPU busy can require many CPU cores, sometimes 20 or more. Determining the number of CPUs your job needs requires some trial and error. All of CHTC's machines and many of the slots on the OSPool have at least 4 CPUs per GPU, so this is often a good starting spot. After your job, check you `log` file table to see how much of your GPU and CPU request was used. If all of your CPUs were used and the GPU utilization was low, increase the number of CPUs. If your GPU was full but you did not use all of the CPUs, reduce the requested number of CPUs. If both are nearly fully used, you have likely found a good balance for your job. 
 
@@ -42,7 +42,7 @@ Count  GPU Type                           GPUs  CPUs  Avg. CPUs  Memory   Avg. M
 ```
 </Terminal>
 
-# Chose which types of GPUs to use
+# Choose which types of GPUs to use
 
 For some workloads, the type of GPU matters. GPUs with a tensor core can speed deep learning algorithms whereas those with a ray tracing core (e.g., on the RTX cards) can be used with rendering and some simulations. Some scientific software requires specific floating-point precision support, such as FP64 versus FP16/BF16. Specific versions of popular machine learning frameworks (e.g., PyTorch, TensorFlow, and JAX) can require certain generations of GPU hardware, driver versions, and CUDA version. See our page on [GPU compatibility](/uw-research-computing/gpu-jobs/gpu-compatibility/) for more information. Instructions on how to request certain cards can be found on the [quickstart guide](/uw-research-computing/gpu-jobs/quickstart).
 
@@ -67,7 +67,7 @@ If your software exceeds the amount of VRAM a GPU has, the job often fails, rath
 
 To calculate the size of a model, multiply the number of parameters by the bytes per parameter (e.g., 1 billion parameters at FP8 requires 1 GB of VRAM).
 
-The minimum amount of VRAM you must request in your job (`gpus_minimum_memory` in MB) depends on the task:
+The minimum amount of VRAM you must request in your job (`gpus_minimum_memory` in MB) depends on the task. **Consult the following sections to see how different types of work affect the VRAM determination.**
 
 ## AI Inference
 
@@ -120,18 +120,18 @@ Requesting more GPUs does not split the work automatically and requires your sof
 
 An additional factor to consider when using multiple GPUs is how fast the cards can share data with each other. All of the GPUs in a job are on the same server, but they may be connected by the server's standard connection (PCIe) or by NVIDIA's much faster direct link between cards (NVLink). This matters most for jobs that split one model across several GPUs, because the cards exchange data at every step. Jobs that keep a full copy of the model on each GPU and only combine results occasionally, or that run independent work on each GPU, are much less affected. If your job splits a model across GPUs, consider requesting GPUs that have NVLink, such as the H100s, the H200s, and most A100s. Run a short test on both kinds of GPUs to see whether the difference matters for your job. You may wait much longer to use a node with an NVLink than one without, so you may still complete your job earlier by letting it use the first available node regardless of whether it has NVLink.
 
-## Smaller GPU slices (MIG)
+## Use partial GPUs (MIG)
 
 Some of our larger GPUs are divided into smaller, independent slices using NVIDIA's Multi-Instance GPU (MIG) feature. Each slice works like its own smaller GPU, with a fixed share of the card's VRAM. Your job can match a slice if its `gpus_minimum_memory` is no larger than the slice's VRAM.
 
 # Explore CHTC's GPUs with condor_status
 
-You can find more information about GPUs and their machines in CHTC with the `condor_status` command. All of our servers with GPUs have a `TotalGPUs` attribute greater than zero, so you can find GPU servers by running:
+You can find more information about GPUs and their machines in CHTC with the `condor_status` command:
 
 <Terminal>
 
 ```
-[bbucky@submit]$ condor_status -compact -constraint 'TotalGpus > 0'
+[bbucky@submit]$ condor_status -compact -gpus
 ```
 
 </Terminal>
@@ -141,7 +141,7 @@ To print specific information about a GPU server and its GPUs, use the "auto-for
 <Terminal>
 
 ```
-[bbucky@submit]$ condor_status -constraint 'Gpus > 0' \
+[bbucky@submit]$ condor_status -gpus \
                 -af Machine TotalGpus GPUs_DeviceName GPUs_Capability
 ```
 </Terminal>

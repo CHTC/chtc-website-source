@@ -34,7 +34,24 @@ We strongly recommend software installation strategies that include the CUDA run
 
 # GPU architectures, software development kits, and drivers
 
-All of the GPUs hosted on CHTC are made by NVIDIA. NVIDIA develops the CUDA platform for software to communicate with a GPU, which includes the software development kit CUDA toolkit. A CUDA toolkit version requires a driver that can run it. Drivers are backwards compatible but not always forwards compatible without additional software, meaning that a driver has a maximum CUDA toolkit version it can support. Additionally, new chip generations may drop support for old CUDA versions, effectively giving a window of compatibility for CUDA version, drivers, and GPU generation. This can be confusing to match and can create hard-to-diagnose errors when a mismatch occurs. We have tested every major version of the machine learning frameworks PyTorch, JAX, and TensorFlow against the GPUs and drivers in our pool. To see what version of CUDA you should install in your software environment for maximum compatibility with our system based on the framework you are using, please see our [GPU compatibility tool](/uw-research-computing/gpu-jobs/gpu-compatibility).
+GPUs often have a specific set of software requirements in order to function as intended. Identifying these requirements can be confusing and the errors caused by mismatches can be hard to diagnose. To help you with this process, we've created a tool: 
+
+<ButtonRow>
+
+<Button href="/uw-research-computing/gpu-jobs/gpu-compatibility">GPU compatibility tool</Button>
+
+</ButtonRow>
+
+
+All of the GPUs hosted on CHTC are made by NVIDIA, who also make the software development kit "CUDA toolkit" most often used to interact with the GPUs. The compatibility issues can arise because
+
+* A specific version of the CUDA toolkit requires a driver that can run it. 
+* Drivers are backwards compatible but not always forwards compatible without additional software, meaning that a driver has a maximum CUDA toolkit version it can support. 
+* New chip generations may drop support for old CUDA versions.
+
+Altogether, the effect is to limit GPU usage to a window of compatibility for CUDA version, drivers, and GPU generation. 
+
+We have tested every major version of the machine learning frameworks PyTorch, JAX, and TensorFlow against the GPUs and drivers in our pool, and we've used the results to create the compatibility tool above.
 
 {/* AMD ROCm architectures for the strix halos?*/}
 
