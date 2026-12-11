@@ -2,7 +2,8 @@
   font-size: .875rem; /* Adjust the font size as needed */
 }
 
-.MuiAlert-message p {
+/* Final p tag in a alert doesn't have margin bottom */
+.MuiAlert-message :last-child {
   margin-bottom: 0;
 }
 
