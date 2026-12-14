@@ -11,11 +11,27 @@ Requesting resources for GPU-accelerated software can be much more complicated t
 
 A few important definitions:
 
-- **CPU:** A computer's general-purpose processor. In GPU jobs, CPUs run your main program, load and prepare data, and send work to the GPU.
-- **GPU:** A processor that does many simple calculations at the same time. This makes it much faster than a CPU for tasks like training AI models and some scientific simulations.
-- **Memory (RAM):** The computer's working memory, used by the CPUs. It holds your program and the data waiting to be sent to the GPU.
-- **GPU memory (VRAM):** The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
-- **Disk:** Storage space for your input files, outputs, containers, and model files while your job runs.
+<details>
+<summary><strong>CPU</strong></summary>
+A computer's general-purpose processor. In GPU jobs, CPUs run your main program, load and prepare data, and send work to the GPU.
+</details>
+
+<details>
+<summary><strong>GPU</strong></summary>
+A processor that does many simple calculations at the same time. This makes it much faster than a CPU for tasks like training AI models and some scientific simulations.
+</details>
+
+<details>
+<summary><strong>Memory (RAM)</strong></summary> The computer's working memory, used by the CPUs. It holds your program and the data waiting to be sent to the GPU.
+</details>
+
+<details>
+<summary><strong>GPU memory (VRAM)</strong></summary>The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
+</details>
+
+<details>
+<summary><strong>Disk</strong></summary> Storage space for your input files, outputs, containers, and model files while your job runs.
+</details>
 
 ## Choose your CPU, memory, and disk requests
 
