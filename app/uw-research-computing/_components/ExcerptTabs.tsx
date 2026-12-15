@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Box, Link, Paper, Tab, Tabs } from '@mui/material';
+import { SCROLL_MARGIN } from '../_lib/layout';
 
 export interface ExcerptTab {
   id: string;
@@ -17,14 +18,28 @@ export interface ExcerptTab {
  * document, showing that document's excerpt. The panels are rendered on the
  * server and passed in; every panel stays in the HTML (hidden when not
  * selected) so the content is there without JavaScript.
+ *
+ * A link can open a tab: `#<tab id>` (the document's file name, such as
+ * `#form-3-external-collab`) selects that tab, and an anchor inside a hidden
+ * panel (`#external-collaborators`) selects the tab holding it. Choosing a
+ * tab puts its id in the address bar, so the URL can be copied as a link.
  */
 const ExcerptTabs = ({ tabs, panels }: { tabs: ExcerptTab[]; panels: ReactNode[] }) => {
   const [selected, setSelected] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
   const hashTarget = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const openHashTab = () => {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!hash) return;
+      const tabIndex = tabs.findIndex((tab) => tab.id === hash);
+      if (tabIndex >= 0) {
+        hashTarget.current = root.current;
+        setSelected(tabIndex);
+        return;
+      }
+      const target = document.getElementById(hash);
       const panel = target?.closest('[role=tabpanel][hidden]');
       const index = tabs.findIndex((tab) => panel?.id === `excerpt-panel-${tab.id}`);
       if (index < 0) return;
@@ -43,10 +58,14 @@ const ExcerptTabs = ({ tabs, panels }: { tabs: ExcerptTab[]; panels: ReactNode[]
   }, [selected]);
 
   return (
-    <Paper variant='outlined' sx={{ my: 3, overflow: 'hidden' }}>
+    <Paper ref={root} variant='outlined' sx={{ my: 3, overflow: 'hidden', scrollMarginTop: `${SCROLL_MARGIN}px` }}>
       <Tabs
         value={selected}
-        onChange={(_, value: number) => setSelected(value)}
+        onChange={(_, value: number) => {
+          setSelected(value);
+          // replaceState: no history entry per tab, and no hashchange or scroll.
+          window.history.replaceState(window.history.state, '', `#${tabs[value].id}`);
+        }}
         variant='scrollable'
         scrollButtons='auto'
         allowScrollButtonsMobile
