@@ -1,6 +1,6 @@
 import ExportedImage from 'next-image-export-optimizer';
 import { Box, Container, Grid, Stack } from '@mui/material';
-import colleges from '@/public/assets/data/chtc-data-summary-2026-10.json';
+import colleges from '@/public/assets/data/chtc-data-summary-2026-11.json';
 import interactions from '@/public/assets/data/interaction-count.json';
 import StatCounter from './StatCounter';
 
