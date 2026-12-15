@@ -383,12 +383,20 @@ Used in [Quick reference: HTCondor commands](/uw-research-computing/htcondor-qui
 One tab per guide whose frontmatter sets the flag, in file order. Each tab shows that guide's
 excerpt: everything above a `{/* more */}` line, or its first paragraph.
 
-- `flag` (required): `software_icon` (the software guides) or `basic_scripting` (the
-  basic-scripting guides). The tab's label is the guide's `software` field, or its `title`.
+- `flag` (required): `software_icon` (the software guides), `basic_scripting` (the
+  basic-scripting guides) or `account_request` (the account request guides). The tab's label is the guide's `software` field, or its `title`.
 - `more`: add a "More information" link to each guide.
 
-Used in [How to Use Software](/uw-research-computing/software-overview-htc/) and
-[Basic Scripting and Job Submission](/uw-research-computing/htc-basic-scripting/).
+To link to a page with a tab already open, end the link with `#` and the tab guide's file
+name, without `.mdx`. For example,
+[`/uw-research-computing/form/#form-3-external-collab`](/uw-research-computing/form/#form-3-external-collab)
+opens the "For external collaborators" tab. A link to a heading inside a tab, such as
+[`/uw-research-computing/form/#external-collaborators`](/uw-research-computing/form/#external-collaborators),
+also opens that tab. Choosing a tab puts its link in the address bar, ready to copy.
+
+Used in [How to Use Software](/uw-research-computing/software-overview-htc/),
+[Basic Scripting and Job Submission](/uw-research-computing/htc-basic-scripting/) and
+[Request a CHTC Account](/uw-research-computing/form/).
 
 ```markdown
 <ExcerptTabs flag="basic_scripting" />

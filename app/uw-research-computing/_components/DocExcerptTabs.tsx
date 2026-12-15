@@ -10,7 +10,7 @@ const Hidden = () => null;
  * the frontmatter flag, in collection order, each showing that document's
  * excerpt (the legacy `where_exp: "x.<flag>"` loop).
  */
-const DocExcerptTabs = async ({ flag, more }: { flag: 'software_icon' | 'basic_scripting'; more?: boolean }) => {
+const DocExcerptTabs = async ({ flag, more }: { flag: 'software_icon' | 'basic_scripting' | 'account_request'; more?: boolean }) => {
   const docs = getDocs().filter((doc) => doc.data[flag]);
   const tabs = docs.map((doc) => ({
     id: doc.slug.join('-'),
