@@ -11,6 +11,9 @@ function compact(value: number): string {
   return `${(value / 1e9).toFixed(0)}B`;
 }
 
+const formatInteger = (value: number) =>
+  Math.round(value).toLocaleString('en-US', { maximumFractionDigits: 0 });
+
 const STEPS = 10;
 const STEP_MS = 50;
 
@@ -20,7 +23,15 @@ const STEP_MS = 50;
  * the figure is correct without JavaScript and for crawlers; the count-up
  * only starts after hydration, and is skipped under reduced motion.
  */
-export default function StatCounter({ value, label }: { value: number; label: string }) {
+export default function StatCounter({
+  value,
+  label,
+  format = 'compact',
+}: {
+  value: number;
+  label: string;
+  format?: 'compact' | 'full';
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(STEPS);
   const started = useRef(false);
@@ -55,7 +66,7 @@ export default function StatCounter({ value, label }: { value: number; label: st
   }, []);
 
   // Square-root easing, as the legacy counter used: fast start, slow finish.
-  const shown = Math.floor(value * Math.sqrt(step / STEPS));
+  const shown = Math.round(value * Math.sqrt(step / STEPS));
 
   return (
     <Box ref={ref} sx={{ textAlign: 'center' }}>
@@ -71,7 +82,7 @@ export default function StatCounter({ value, label }: { value: number; label: st
           fontVariantNumeric: 'tabular-nums',
         }}
       >
-        {compact(shown)}
+        {format === 'full' ? formatInteger(shown) : compact(shown)}
       </Typography>
       <Typography component='p' variant='h6' sx={{ mt: 1 }}>
         <Box component='span' sx={visuallyHidden}>
