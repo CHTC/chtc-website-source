@@ -68,6 +68,7 @@ export const Terminal = ({ children }: { children: ReactNode }) => (
       '& pre code': { color: '#f0f0f0' },
       '& .hljs-keyword, & .hljs-built_in': { color: '#ffab70' },
       '& .hljs-string, & .hljs-regexp': { color: '#9ecbff' },
+      '& .hljs-meta': { color: '#79b8ff' },
       '& .hljs-variable, & .hljs-number, & .hljs-literal, & .hljs-attr': { color: '#79b8ff' },
       '& .hljs-comment': { color: '#b0b8c1' },
     }}

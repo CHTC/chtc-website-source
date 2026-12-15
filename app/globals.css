@@ -115,6 +115,31 @@ code.hljs { padding: 3px 5px; }
 }
 .chtc-doc th { background: #f1f3f5; font-weight: 700; }
 .chtc-doc tr:nth-child(even) td { background: rgba(31, 39, 51, 0.02); }
+.chtc-doc .chtc-sortable-table__sort-button {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.chtc-doc .chtc-sortable-table__sort-button:hover { color: #b70101; }
+.chtc-doc .chtc-sortable-table__sort-button:focus-visible {
+  outline: 2px solid #b70101;
+  outline-offset: 2px;
+}
+.chtc-doc .chtc-sortable-table__sort-indicator {
+  margin-left: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+.chtc-doc th[aria-sort='none']:hover .chtc-sortable-table__sort-indicator,
+.chtc-doc th[aria-sort='none']:focus-within .chtc-sortable-table__sort-indicator,
+.chtc-doc th[aria-sort='ascending'] .chtc-sortable-table__sort-indicator,
+.chtc-doc th[aria-sort='descending'] .chtc-sortable-table__sort-indicator {
+  opacity: 1;
+}
 /* `<details>` blocks ----------------------------------------------------- */
 .chtc-doc details {
   margin: 0 0 1rem;

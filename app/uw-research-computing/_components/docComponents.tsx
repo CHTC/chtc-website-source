@@ -22,6 +22,7 @@ import {
 } from './DocBlocks';
 import FacilitatorGrid from './FacilitatorGrid';
 import GpuTable from './GpuTable';
+import SortableTable from './SortableTable';
 import UpcomingEvents from './UpcomingEvents';
 
 /* Images -------------------------------------------------------------------- */
@@ -249,6 +250,7 @@ export function docComponents(): MDXComponents {
 
     GpuTable,
     FacilitatorGrid,
+    SortableTable,
     UpcomingEvents,
   };
 }

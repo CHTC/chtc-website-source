@@ -12,7 +12,7 @@ doing anything else; do not work from memory of an earlier version.
 
 Read these in full every time:
 
-1. `content/uw-research-computing/docs/staff/writing-documentation.mdx`: where files live, the
+1. `content/uw-research-computing/docs/staff/documentation-overview.mdx`: where files live, the
    frontmatter, Markdown conventions, using components and what MDX is strict about.
 2. `content/uw-research-computing/docs/staff/doc-components.mdx`: every component, its options,
    one example of each, building on MUI and how to add a component.
@@ -30,7 +30,7 @@ read it when a field is in question.
 
 ## Writing or editing a guide
 
-Follow the "Adding a guide" steps in `writing-documentation.mdx`. In particular:
+Follow the "Adding a guide" steps in `documentation-overview.mdx`. In particular:
 
 - Use the standard components by name; do not import them. Import anything else (an MUI
   component, a component for this guide only) at the top of the file, below the frontmatter.
