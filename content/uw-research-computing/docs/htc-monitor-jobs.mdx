@@ -1,6 +1,6 @@
 ---
 title: Monitor your jobs
-description: This guide outlines how to monitor your jobs. Use this guide to check on your jobs' statuses, check on their standard output/error messages, or connect to a running job.
+description: How to monitor your jobs' statuses, check on their standard output/error messages, or connect to a running job.
 sidebar:
   - htc
 category: Submit jobs
@@ -10,9 +10,21 @@ related_pages:
   - /uw-research-computing/htc-interactive-gpu-jobs/
 ---
 
-## Introduction
+## Purpose
 
-This guide outlines how to monitor your jobs. Use this guide to check on your jobs' statuses, check on their standard output/error messages, or connect to a running job.
+Use this guide to check on your jobs' statuses, check on their standard output/error messages, or connect to a running job.
+
+<Card title = "TL;DR" id="tldr">
+
+| Action | Command |
+| --- | --- |
+| Real-time monitoring | `condor_watch_q` |
+| Check job status | `condor_q` |
+| Tail standard output | `condor_tail <job_ID>` |
+| Connect to job for testing | `condor_ssh_to_job <job_ID>` |
+
+
+</Card>
 
 ## Watch your jobs with `condor_watch_q`
 
@@ -48,7 +60,7 @@ To check the status of your jobs, use the command `condor_q` on the Access Point
 <Terminal>
 
 ```
-[netid@ap2002]$ condor_q
+[netid@ap2002 ~]$ condor_q
 
 -- Schedd: ap2002.chtc.wisc.edu : <128.104.101.92:9618?... @ 04/14/23 15:35:17
 OWNER     BATCH_NAME     SUBMITTED   DONE   RUN    IDLE  TOTAL JOB_IDS
@@ -84,17 +96,18 @@ Additional options are available for the `condor_q` command. See the table below
 
 <Tip header="⛔ Do not run `watch condor_q`">
 
-Do not run `watch condor_q` or any equivalent command that queries `condor_q` in high frequency. This will overwhelm the scheduler and reduce operational efficiency for all users.
+Do not run `watch condor_q` or any equivalent command that queries `condor_q` in high frequency. This will overwhelm the scheduler and reduce system performance for all users.
 
 Use `condor_watch_q` instead, or [contact us](/uw-research-computing/get-help/) for help on addressing your specific needs.
 
 </Tip>
 
 
-## Check the your jobs' progress with `condor_tail`
+## Check your jobs' progress with `condor_tail`
 
-To check on the progress of currently running jobs, you can use `condor_tail <job_ID>` to read the last few lines of a file in your job's scratch directory. For example:
+To check on the progress of currently running jobs, you can use `condor_tail <job_ID>` to read the last few lines of a file in your job's scratch directory.
 
+For example:
 
 <Terminal>
 
@@ -139,12 +152,52 @@ Connection to condor-job.e4031.chtc.wisc.edu closed.
 </Terminal>
 
 
-<Tip header="⚠️ Policy for `condor_ssh_to_job`">
+<Tip header="⚠️ Only use `condor_ssh_to_job` for quick checks">
 
-This tool is intended for quick checks and troubleshooting. This is NOT intended for interactive job submission. For interactive jobs, use the `-i` flag, i.e.,
+`condor_ssh_to_job` is only intended for quick checks and troubleshooting. **It is not intended for interactive job submission.**
 
-`condor_submit -i <submit_file>`.
+To submit an interactive job, use:
 
-**`condor_ssh_to_job` is NOT available for GPU jobs on CHTC's shared GPU machines. See [our interactive GPU jobs guide](/uw-research-computing/htc-interactive-gpu-jobs/) for more details.**
+<Terminal>
+
+```
+condor_submit -i <submit_file>
+```
+
+</Terminal>
+
+`condor_ssh_to_job` is not available for GPU jobs on CHTC's shared GPU capacity. See more about [interactive GPU jobs](/uw-research-computing/htc-interactive-gpu-jobs/).
 
 </Tip>
+
+## FAQs
+
+<details>
+<summary><strong>How do I use `condor_q` in a script to automate a workflow?</strong></summary>
+
+We *highly discourage* using `condor_q` in scripts (especially when used with `watch`) to automate workflows, since this can decrease system performance when used frequently.
+
+Instead, consider using [DAGMan](/uw-research-computing/htc/dagman-workflows), HTCondor's workflow manager, to automate job scheduling.
+
+</details>
+
+<details>
+<summary><strong>Why does my `condor_watch_q` output show so many other jobs?</strong></summary>
+
+`condor_watch_q` works by reading from the `log` you specified in your submit file. If your `log` file has the same name across multiple jobs, HTCondor will read the log entries related to previous jobs and display them in the `condor_watch_q` output.
+
+To fix this, create a unique log file for each job submission.
+
+**❌ Avoid using the same `log` name across multiple job submissions**
+
+```
+log = job.log
+```
+
+**✅ Create a unique `log` name for each job submission by using the `$Cluster` variable**
+
+```
+log = job_$(Cluster).log
+```
+
+</details>
