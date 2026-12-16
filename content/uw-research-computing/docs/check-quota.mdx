@@ -151,6 +151,8 @@ However, we recommend [using the `get_quotas` command](#check-your-quota) for th
 
 ## Check the size of a directory and its contents
 
+### Option 1: Use the `du` command
+
 If you want to check the size of specific directories and their contents, you can do this with the `du` command.
 
 Move to the directory you'd like to check and type `du`. After several
@@ -180,6 +182,26 @@ You can divide each value by 1024 to get megabytes, and again for gigabytes. Bel
 | `du -h` or `du --human-readable` | Prints disk usage in a human-readable format.<br />(K, M, G denote kilo-, mega-, and gigabytes, respectively.)
 | `du -s` or `du --summarize` | Prints total disk usage of the directory without printing its contents. |
 | `du <path/to/directory>` | Prints disk usage of the specified directory. |
+
+### Option 2: Use the `ndcu` command
+Alternatively, the `ncdu` command can also be used to see how many 
+files and directories are contained in a given path:
+
+
+<Terminal>
+
+``` 
+[NetID@ap2001 ~]$ ncdu /home/username
+[NetID@ap2001 ~]$ ncdu /staging/u/username
+```
+
+</Terminal>
+
+
+When `ncdu` has finished running, the output will give you a total file
+count and allow you to navigate between subdirectories for even more
+details. Type `q` when you\'re ready to exit the output viewer. More
+info here: [https://lintut.com/ncdu-check-disk-usage/](https://lintut.com/ncdu-check-disk-usage/)
 
 ## What to do when you've reached your quota
 
