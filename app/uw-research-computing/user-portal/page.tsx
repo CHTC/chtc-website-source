@@ -141,10 +141,17 @@ export default function Page() {
               <Typography component='h2' variant='h6' sx={{ mb: 1 }}>
                 {group.name}
               </Typography>
-              <Paper variant='outlined'>
+              <Paper
+                variant='outlined'
+                sx={group.name === 'Support' ? { overflow: 'hidden' } : undefined}
+              >
                 <List disablePadding>
                   {group.links.map((link, index) => (
-                    <ListItem key={link.url} disablePadding divider={index < group.links.length - 1}>
+                    <ListItem
+                      key={link.url}
+                      disablePadding
+                      divider={index < group.links.length - 1 || group.name === 'Support'}
+                    >
                       <Link
                         href={normalizeUrl(link.url)}
                         underline='none'
@@ -161,9 +168,13 @@ export default function Page() {
                       </Link>
                     </ListItem>
                   ))}
+                  {group.name === 'Support' && (
+                    <ListItem key='system-status' disablePadding>
+                      <SystemStatus presentation='menu-item' />
+                    </ListItem>
+                  )}
                 </List>
               </Paper>
-              {group.name === 'Events' && <SystemStatus />}
             </Box>
           ))}
         </Box>
