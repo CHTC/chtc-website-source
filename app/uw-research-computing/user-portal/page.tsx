@@ -5,6 +5,7 @@ import PageTitle from '../_components/PageTitle';
 import ResourceIcon from '../_components/ResourceIcon';
 import { normalizeUrl, readYaml, SECTION } from '../_lib/docs';
 import { learningResources } from '../_lib/learningResources';
+import SystemStatus from '../_components/SystemStatus';
 
 export const metadata = listingMetadata(
   'User Portal',
@@ -162,6 +163,7 @@ export default function Page() {
                   ))}
                 </List>
               </Paper>
+              {group.name === 'Events' && <SystemStatus />}
             </Box>
           ))}
         </Box>
