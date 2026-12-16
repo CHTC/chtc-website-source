@@ -4,7 +4,7 @@ description: How to run GPU jobs beyond CHTC's open capacity, on research group 
 sidebar:
   - htc
 category: Use GPUs
-order: 6
+order: 4
 ---
 
 Beyond the open capacity at CHTC, your jobs can run on many more GPUs with only small modifications to your submit file and workflow. Jobs on these GPUs can be interrupted when their owners want to use them again, so are best suited for jobs that run in under 4-6 hours (or [checkpoint](/uw-research-computing/checkpointing/) that often!). 
@@ -23,29 +23,31 @@ We recommend that all GPU jobs opt in and that you write your code to make use o
 
 # Campus pools and the OSPool
 
-CHTC is a member of the [OSG Consortium](https://osg-htc.org/) and can use GPUs in the [OSPool](https://osg-htc.org/about/open_science_pool/). CHTC is also a member of the UW Grid, a campus computing network where groups share computing capacity, including idle GPUs. Resources in each of these pools constantly change, but generally can support jobs that require 1 GPU with 20-80 GB of VRAM, 16 GB of memory, 1-16 CPU cores, and 20 GB of input/output per job. See [Scale beyond local HTC capacity](/uw-research-computing/scaling-htc/) to find out whether your jobs are good candidates for the UW Grid or the OSPool and learn more about these resources. 
+CHTC is a member of the UW Grid, a campus computing network where groups share computing capacity, including idle GPUs. CHTC is also a member of the [OSG Consortium](https://osg-htc.org/) and can use GPUs in the [OSPool](https://osg-htc.org/about/open_science_pool/). Resources in each of these pools constantly change, but generally can support jobs that require 1 GPU with 20-80 GB of VRAM, 16 GB of memory, 1-16 CPU cores, and 20 GB of input/output per job. The OSPool will also dynamically add GPUs when current GPU jobs slots are near capacity. See [Scale beyond local HTC capacity](/uw-research-computing/scaling-htc/) to find out whether your jobs are good candidates for the UW Grid or the OSPool and learn more about these resources. 
 
-The OSPool dynamically adds GPUs when current GPU jobs slots are near capacity. To view the current snapshot of GPUs that are being used on the OSPool and the available CPU cores, VRAM, memory, and disk space, run:
+**To access campus pools:**
 
- <Terminal>
-```
- condor_status -pool cm-1.ospool.osg-htc.org -constraint 'GPUs > 0' -af GPUs_DeviceName CPUs GPUs_GlobalMemoryMb/1024 Memory/1024 Disk/1024/1024 | sort | uniq -c
-```
- </Terminal>
- 
-Jobs that run on the OSPool do not have access to `/staging`, so must transfer data from `/staging` by using an `osdf:///` URL from the `/staging` directory. You can still transfer files from `/home` as you normally would. Additionally, Apptainer is supported across the OSPool and some campus pools, whereas Docker is not. You can convert a Docker container to Apptainer following this [guide](/uw-research-computing/apptainer-build). See [Scale beyond local HTC capacity](/uw-research-computing/scaling-htc/) for more information.
+  ```condor
+  want_campus_pools = true
+  ```
 
-- To access the OSPool:
+**To access the OSPool:**
 
   ```condor
   want_ospool = true
   ```
 
-- To access campus pools:
+Jobs that run on the OSPool and the UW Grid do not have access to `/staging`, so must transfer data from `/staging` by using an `osdf:///` URL from the `/staging` directory. You can still transfer files from `/home` as you normally would. Additionally, Apptainer is supported across the OSPool and some campus pools, whereas Docker is not. You can convert a Docker container to Apptainer following this [guide](/uw-research-computing/apptainer-build).
 
-  ```condor
-  want_campus_pools = true
-  ```
+# Available GPUs
+
+To view the researcher-owned GPUs at CHTC and the current snapshot of GPUs that are being used on the OSPool along with CPU cores, VRAM, memory, and disk space, run on your AP:
+
+ <Terminal>
+```
+[bbadger@ap2001]$ gpu-inventory
+```
+ </Terminal>
 
 # Related pages
 

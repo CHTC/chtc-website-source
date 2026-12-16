@@ -4,7 +4,7 @@ description: How to get GPU-enabled software into your CHTC jobs with containers
 sidebar:
   - htc
 category: Use GPUs
-order: 3
+order: 2
 ---
 
 # Software Environment 
@@ -20,7 +20,7 @@ We recommend your script verifies it is running on a GPU, as some packages will 
 
 ## Use a container (recommended!)
 
-We recommend that you use a Docker or Apptainer container to install your software environment. A container is somewhat like a virtual operating system where you can install software and run your code. Your jobs will bring a container with it and run your code in it, enabling you to run your software on any computer without having to install your software's dependencies on each computer for each job. Additionally, containers are frozen, making them great for reproducibility. 
+We recommend that you use a Docker or Apptainer container to set up your software environment, as they are highly portable, customizable, and reproducible.
 
 Many developers publish base Docker container images that come pre-installed with everything needed to run on a GPU on [Docker Hub](https://hub.docker.com/). For security, you should generally look for pre-made official images from a verified publisher. NVIDIA also publishes [containers optimized for its GPUs](https://catalog.ngc.nvidia.com/?topTech=container). 
 

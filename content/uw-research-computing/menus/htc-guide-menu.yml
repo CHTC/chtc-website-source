@@ -130,7 +130,7 @@
           icon: AssignmentTurnedIn
 
 - text: "Use GPUs"
-  icon: Memory
+  icon: DeveloperBoard
   links:
     - text: "Overview"
       url: "/uw-research-computing/gpu-jobs"

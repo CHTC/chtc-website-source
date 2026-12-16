@@ -12,25 +12,48 @@ Requesting resources for GPU-accelerated software can be much more complicated t
 A few important definitions:
 
 <details>
-<summary><strong>CPU</strong></summary>
+<summary>
+CPU
+</summary>
+
 A computer's general-purpose processor. In GPU jobs, CPUs run your main program, load and prepare data, and send work to the GPU.
+
 </details>
 
 <details>
-<summary><strong>GPU</strong></summary>
+<summary>
+GPU
+</summary>
+
 A processor that does many simple calculations at the same time. This makes it much faster than a CPU for tasks like training AI models and some scientific simulations.
+
 </details>
 
 <details>
-<summary><strong>Memory (RAM)</strong></summary> The computer's working memory, used by the CPUs. It holds your program and the data waiting to be sent to the GPU.
+<summary>
+Memory (RAM)
+</summary>
+
+The computer's working memory, used by the CPUs. It holds your program and the data waiting to be sent to the GPU.
+
 </details>
 
 <details>
-<summary><strong>GPU memory (VRAM)</strong></summary>The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
+<summary>
+GPU memory (VRAM)
+</summary>
+
+The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
+
 </details>
 
 <details>
-<summary><strong>Disk</strong></summary> Storage space for your input files, outputs, containers, and model files while your job runs.
+<summary>
+Disk
+</summary>
+
+Storage space for your input files, outputs, containers, and model files while your job runs.
+
 </details>
 
 ## Choose your CPU, memory, and disk requests
@@ -41,6 +64,7 @@ A processor that does many simple calculations at the same time. This makes it m
 
 **Disk:** Disk space must be sufficient to fit data, checkpoints, model weights (for AI work), and containers. These can quickly reach 100s of GB.
 
+## What is a reasonable resource request?
 On your AP, you can run the command `gpu-inventory` to see the number of CPUs, amount of memory, and disk space each type of GPU node along with how many nodes of that type we have. We also list the average of each resource per GPU to give you a sense of scale of what resources you can request on these machines. CPUs, memory, and disk space are divided between all of the jobs on that machine, so requesting more than the average per GPU may mean your jobs will wait longer in the queue for those resources to become available. The smaller your request, the faster it will match and the more that can run concurrently. 
 
 <Terminal>
@@ -70,7 +94,7 @@ CHTC's open capacity GPUs are available to any user of the high throughput compu
 
 # Estimate the GPU memory (VRAM) you need
 
-If your software exceeds the amount of VRAM a GPU has, the job often fails, rather than run slowly like it would on a CPU-only system. For AI tasks, GPUs need to have enough VRAM to fit a model's weights and additional information depending on the task. Every model has a number of parameters encoded at a certain level of precision. The higher the the number of parameters or the higher the precision, the larger the model. Common precision formats you may see and the number of bytes can be found in the table.
+If your software exceeds the amount of VRAM a GPU has, the job often fails, rather than run slowly like it would on a CPU-only system. For AI tasks, GPUs need to have enough VRAM to fit a model's weights and additional information depending on the task. Every model has a number of parameters encoded at a certain level of precision. The higher the number of parameters or the higher the precision, the larger the model. Common precision formats you may see and the number of bytes can be found in the table.
 
 | Bits per parameter | Bytes per parameter | Common formats | Typical use |
 | --- | --- | --- | --- |
@@ -81,7 +105,7 @@ If your software exceeds the amount of VRAM a GPU has, the job often fails, rath
 | 32 | 4 | FP32, TF32 | Optimizer states and master weights in training |
 | 64 | 8 | FP64 | Scientific simulations; rarely used for AI |
 
-To calculate the size of a model, multiply the number of parameters by the bytes per parameter (e.g., 1 billion parameters at FP8 requires 1 GB of VRAM).
+To calculate the size of a model, multiply the number of parameters by the bytes per parameter. For example, a 1-billion-parameter model encoded at FP8 needs 1,000,000,000 parameters × 1 byte per parameter = 1 GB of VRAM for its weights.
 
 The minimum amount of VRAM you must request in your job (`gpus_minimum_memory` in MB) depends on the task. **Consult the following sections to see how different types of work affect the VRAM determination.**
 
@@ -126,9 +150,7 @@ For example: LoRA fine-tuning Llama 3.1 8B in BF16 with a small batch: 16 GB + 1
 gpus_minimum_memory = 25000M
 ```
 
-# Use more or less than one GPU
-
-## Multiple GPUs
+# Use multiple GPUs
 
 You may find after calculating your software's VRAM requirement that you need to use more than one GPU to fit everything. Requesting multiple GPUs is as simple as increasing  `request_gpus` to the number you need. Depending on the card, you can request up to 8-10 GPUs. You get the full VRAM allocation of each card you request, so you may also be able to use several cards in place of one large card.
 
@@ -138,7 +160,7 @@ An additional factor to consider when using multiple GPUs is how fast the cards 
 
 ## Use partial GPUs (MIG)
 
-Some of our larger GPUs are divided into smaller, independent slices using NVIDIA's Multi-Instance GPU (MIG) feature. Each slice works like its own smaller GPU, with a fixed share of the card's VRAM. Your job can match a slice if its `gpus_minimum_memory` is no larger than the slice's VRAM.
+Some of our larger GPUs are divided into smaller, independent slices using NVIDIA's Multi-Instance GPU (MIG) feature. Each slice works like its own smaller GPU, with a fixed share of the card's VRAM. Your job can match a slice if its `gpus_minimum_memory` is no larger than the slice's VRAM. You should still use `request_gpus = 1`.
 
 # Explore CHTC's GPUs with condor_status
 

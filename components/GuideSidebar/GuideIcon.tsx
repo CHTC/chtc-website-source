@@ -3,6 +3,7 @@ import AccountTree from '@mui/icons-material/AccountTreeOutlined';
 import AssignmentTurnedIn from '@mui/icons-material/AssignmentTurnedInOutlined';
 import Computer from '@mui/icons-material/ComputerOutlined';
 import Description from '@mui/icons-material/DescriptionOutlined';
+import DeveloperBoard from '@mui/icons-material/DeveloperBoardOutlined';
 import Folder from '@mui/icons-material/FolderOutlined';
 import GitHub from '@mui/icons-material/GitHub';
 import HelpOutline from '@mui/icons-material/HelpOutline';
@@ -23,6 +24,7 @@ const ICONS = {
   AssignmentTurnedIn,
   Computer,
   Description,
+  DeveloperBoard,
   Folder,
   GitHub,
   HelpOutline,
