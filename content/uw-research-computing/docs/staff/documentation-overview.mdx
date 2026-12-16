@@ -102,7 +102,7 @@ Add the guides to the page’s frontmatter:
 
 ```yaml
 related_pages:
-  - /uw-research-computing/htc-interactive-gpu-jobs/
+  - /uw-research-computing/gpu-jobs/interactive/
   - machine-learning-htc
   - staff/doc-components
 related_pages_heading: Next steps
@@ -112,7 +112,7 @@ renders as:
 
 <RelatedPagesExample
   heading="Next steps"
-  pages={['/uw-research-computing/htc-interactive-gpu-jobs/', 'machine-learning-htc', 'staff/doc-components']}
+  pages={['/uw-research-computing/gpu-jobs/interactive/', 'machine-learning-htc', 'staff/doc-components']}
 />
 
 - **Heading:** Defaults to “Related pages.” Set `related_pages_heading` to use another heading,
@@ -122,7 +122,7 @@ renders as:
 - **Paths:** Use the guide’s full page path (`/uw-research-computing/machine-learning-htc/`) or
   its file name relative to `docs/`, without the extension (`machine-learning-htc` or
   `staff/doc-components`). Paths can include anchors, such as
-  `/uw-research-computing/gpu-jobs/#b-submit-jobs-using-gpus-in-chtc`.
+  `/uw-research-computing/gpu-jobs/#the-chtc-gpu-lab`.
 
 #### Link requirements
 
@@ -147,7 +147,7 @@ heading levels. A `<Card id="...">` also adds its title to the list and anchors 
 
 Links to other pages on the site are absolute and end with a slash:
 `[GPU guide](/uw-research-computing/gpu-jobs/)`. Anchors work too:
-`/uw-research-computing/gpu-jobs/#b-submit-jobs-using-gpus-in-chtc`.
+`/uw-research-computing/gpu-jobs/#the-chtc-gpu-lab`.
 
 ### Code
 
@@ -442,12 +442,16 @@ A community of technical experts.
 
 ### Collapsed sections
 
-Plain `<details>` works for a section the reader opens on demand. Leave a blank line after the
-`<summary>` line so the body is parsed as Markdown.
+Plain `<details>` works for a section the reader opens on demand. Put the `<summary>` tags and
+the label on separate lines: if the label shares a line with the tags, MDX wraps the summary in
+a paragraph and the browser shows "Details" instead. Leave a blank line before and after the
+body so it is parsed as Markdown. The summary is bold already.
 
 ```markdown
 <details>
-<summary><strong>What should I bring?</strong></summary>
+<summary>
+What should I bring?
+</summary>
 
 Your laptop, project notes, and (if available) small test inputs.
 
@@ -455,7 +459,9 @@ Your laptop, project notes, and (if available) small test inputs.
 ```
 
 <details>
-<summary><strong>What should I bring?</strong></summary>
+<summary>
+What should I bring?
+</summary>
 
 Your laptop, project notes, and (if available) small test inputs.
 
@@ -500,6 +506,6 @@ care outside of backticks and fences:
 
 The `icon` on a menu section or link names a Material icon. The available names are in
 `components/GuideSidebar/GuideIcon.tsx`: `AccountTree`, `AssignmentTurnedIn`, `Computer`,
-`Description`, `Folder`, `GitHub`, `HelpOutline`, `Link`, `Memory`, `MenuBook`, `OpenInNew`,
+`Description`, `DeveloperBoard`, `Folder`, `GitHub`, `HelpOutline`, `Link`, `Memory`, `MenuBook`, `OpenInNew`,
 `RocketLaunch`, `Send` and `Star`. An unknown name fails the build; to add one, import it from
 `@mui/icons-material` in that file.
