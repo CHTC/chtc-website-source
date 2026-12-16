@@ -23,6 +23,11 @@ const TIP_COLORS = {
   blue: { border: '#4a9fd8', bg: '#e8f4fc', text: '#0b4f7c' },
 } as const;
 
+const renderTipHeader = (header: string): ReactNode =>
+  header.split(/(`[^`]+`)/g).map((part, index) =>
+    part.startsWith('`') && part.endsWith('`') ? <code key={index}>{part.slice(1, -1)}</code> : part
+  );
+
 /** A callout box, optionally with a title bar. */
 export const Tip = ({
   header,
@@ -52,7 +57,7 @@ export const Tip = ({
           component='div'
           sx={{ px: 2, py: 1, bgcolor: tipColor.bg, color: tipColor.text, fontWeight: 700, fontSize: '1.05rem' }}
         >
-          {header}
+          {renderTipHeader(header)}
         </Typography>
       )}
       <Box sx={{ px: 2, py: 1.5, '& > :last-child': { mb: 0 } }}>{children}</Box>
