@@ -24,6 +24,7 @@ import FacilitatorGrid from './FacilitatorGrid';
 import GpuTable from './GpuTable';
 import SortableTable from './SortableTable';
 import UpcomingEvents from './UpcomingEvents';
+import SystemStatus from './SystemStatus';
 
 /* Images -------------------------------------------------------------------- */
 
@@ -252,5 +253,6 @@ export function docComponents(): MDXComponents {
     FacilitatorGrid,
     SortableTable,
     UpcomingEvents,
+    SystemStatus,
   };
 }

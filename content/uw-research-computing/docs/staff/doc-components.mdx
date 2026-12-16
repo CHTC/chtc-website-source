@@ -103,6 +103,7 @@ standard set:
 | [`GpuTable`](#gputable) | The GPUs in the HTC pool, from `data/gpus.yaml`. |
 | [`MiniBar`](#minibar) | A short red bar above a heading. |
 | [`SortableTable`](#sortabletable) | A Markdown table with clickable sort controls. |
+| [`SystemStatus`](#systemstatus) | Current incidents and scheduled maintenance from the CHTC status page. |
 | [`Terminal`](#terminal) | A code block showing a terminal session. |
 | [`Tip`](#tip) | A red, yellow, green or light blue callout box, with an optional title bar. |
 | [`UpcomingEvents`](#upcomingevents) | The next events with a tag, from the events repository. |
@@ -550,6 +551,28 @@ wrapper remain unchanged.
 | Julia | 1.10 |
 
 </SortableTable>
+
+## SystemStatus
+
+Shows current incidents and scheduled maintenance, with links to their event pages and the
+full system status page. When neither is active, it reports that all systems are operational.
+
+- `presentation`: `"accordion"` (default) expands on demand, `"menu-item"` styles the accordion
+  as a row in a menu, and `"card"` shows the events directly inside a documentation [`Card`](#card).
+
+Use the card presentation inside a `<Cards>` grid:
+
+```markdown
+<Cards>
+
+<Card title="System Status">
+
+<SystemStatus presentation="card" />
+
+</Card>
+
+</Cards>
+```
 
 ## Terminal
 
