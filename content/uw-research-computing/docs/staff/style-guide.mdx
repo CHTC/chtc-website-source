@@ -1,0 +1,217 @@
+---
+title: Style guide
+description: Style guide for CHTC documentation focusing on writing style and formatting.
+sidebar:
+  - staff
+noindex: true
+related_pages:
+  - staff/content-guide
+  - staff/doc-components
+  - staff/documentation-overview
+---
+
+# Purpose
+
+Use this style guide to assist in consistent writing style and formatting for documentation on the CHTC website.
+
+# Guidelines
+
+## Titles
+
+### Use sentence capitalization, not title capitalization
+
+Sentence capitalization only capitalizes the beginning of the phrase, unless a proper noun. Title capitalization capitalizes the beginning of the phrase and every word that is not a conjunction or a preposition.
+
+| ⛔ Avoid | ✅ Use this |
+| --- | --- |
+| Introduction to Research Computing | Introduction to research computing | 
+
+### Write and enumerate options
+
+When there are multiple options or methods to achieve a task, write and enumerate the options.
+
+<Tip header="Example" color="green">
+
+**Option 1:** Monitor jobs with `condor_q`
+
+**Option 2:** See real-time job progress with `condor_watch_q`
+
+</Tip>
+
+### Use present tense verbs
+
+Use present tense verbs in titles to describe the task. This gives a sense of action.
+
+Avoid using a verb + "ing" in the title, since it is a noun. This is not strictly prohibited, so you may break this guideline when you deem it appropriate.
+
+| ⛔ Avoid | ✅ Use this |
+| --- | --- |
+| Building a Docker container| Build a Docker container |
+
+## Graphics
+
+<Columns>
+
+<Column>
+
+Use graphics or other visual elements to:
+
+* **break up walls of text**
+* show examples
+* illustrate models/concepts
+* present informations in other ways
+
+</Column>
+
+<Column accent>
+
+These include but are not limited to:
+
+* diagrams
+* flowcharts
+* images
+* tables
+* code blocks
+
+</Column>
+
+</Columns>
+
+Always consider how dense your docs are. Use plain language principles to make guides less dense and readable.
+
+> "Studies have shown repeatedly that human performance deteriorates with increasing display density."
+> 
+> — Thomas S. Tullis, “An Evaluation of Alphanumeric, Graphic, and Color Information Displays,” Human Factors, vol. 23, Santa Monica, Calif., 1981, pp. 657-682.
+
+## Numbers
+
+Use numerical digits to represent numbers when possible. When two numbers are adjacent to each other, the first number should be written out in English if less than 10. Otherwise, rewrite the sentence so the numbers are not adjacent to each other.
+
+<Tip header="Examples" color="green">
+
+* Transfer the two 20 GB files to `/staging`.
+* The 10,000 small input files (\<1 GB per file) should be placed in your `/home` directory.
+
+</Tip>
+
+### Units and ranges
+
+There should be a space between the number and the unit.
+
+To indicate a range of numbers, use `<`, `>`, `-`, and `+`.
+
+<Tip header="Examples" color="green">
+
+* \<20 GB
+* \>100 GB
+* 20 - 100 GB
+* 100+ GB
+
+</Tip>
+
+### Time
+
+AM and PM should be all caps, no periods, and with a space between the number and the AM/PM.
+
+You may write hour-only times, but when mixed with times that require minutes, all times should include the minutes.
+
+A single AM or PM can be used at the end of the range if both times have the same AM or PM.
+
+Events are assumed to be in Central Time unless the event is virtual and open to an off-campus audience. In these situations, write out the time zone.
+
+<Tip header="Examples" color="green">
+
+* 9 AM
+* 10:30 AM - 12 PM
+* 3:00 - 4:30 PM Central Time
+
+</Tip>
+
+## Writing style and voice
+
+### Avoid complex terminology and fancy words
+
+Our users are non-experts in computing and the command line. While we experts want to use precise language, avoid unnecessary terminology or clearly define terms that we use.
+
+| ⛔ Avoid this | ✅ Use this |
+| --- | --- |
+| component | part |
+| utilize | use |
+| replicate | copy |
+| AP | Access Point (AP)<sup>*</sup> |
+
+<Footnote>
+<sup>*</sup> Define abbreviations on each page before using it in the rest of the guide.
+</Footnote>
+
+### Be concrete, not abstract
+
+| ⛔ Avoid this | ✅ Use this |
+| --- | --- |
+| input | data, numbers |
+| Enter `X` to exit. | Enter `X` to exit the container. |
+| The sticker is fixed on the printing device. | The serial number sticker is found on the rear back panel of the Epson MX-80. |
+
+### Avoid wordiness
+
+Keep sentences short and to the point. Avoid using passive voice, which can increase the wordiness of a sentence.
+
+| ⛔ Avoid | ✅ Use this |
+| --- | --- |
+| Many of the writers of manuals, overall, hopefully attempt to do a very good job. | Many manual writers try to do a good job. |
+| It is beneficial for users to use the `condor_q` command to monitor job progress. | You can use the `condor_q` command to monitor job progress. |
+
+### Write in second person
+
+Write as if the user is in front of you. Your tone should be **informal, friendly, and sympathetic**. However, don't write conversationally — things will get wordy otherwise!
+
+| ⛔ Avoid | ✅ Use this |
+| --- | --- |
+| After the user completes the procedure, they must ... | After you complete the procedure, be sure to ... |
+| Users can contact the facilitation team for more information about why their jobs aren't starting. | If your jobs aren't starting, reach out to us. |
+
+### Use an active voice, cookbook style
+
+An active voice helps cut wordiness and engages with our audience. You can use passive voice if using an active voice is awkward in certain sections.
+
+Write in **present tense**, and keep tenses consistent.
+
+If you are having trouble with your voice or writing style, consider how a cookbook directs its readers to follow a recipe.
+
+| ⛔ Avoid | ✅ Use this |
+| --- | --- |
+| This command should be entered on the command line. | Enter `condor_submit` on the command line. |
+| The users will place the container in their staging directories. | Move (`mv`) your container to your personal `/staging` directory. |
+
+## Word list
+
+Use this list to reference when to use words, which words are preferred, or how a word must be formatted. Some of this is borrowed from the [Google Developers style guide](https://developers.google.com/style/word-list), which is a handy reference.
+
+<SortableTable>
+
+| ✅ Word | ⛔ Avoid | Notes |
+| --- | --- | --- |
+| Access Point | access point, login node, submit node | Should be capitalized as a proper noun unless referred to as a generic term. |
+| Execution Point | execute point, execution point, worker node, compute node | Should be capitalized as a proper noun unless referred to as a generic term. |
+| about | on| Use in the context for cross-referencing information. <br />⛔ For more information **on** HTCondor...<br/>✅ For more information **about** HTCondor.. |
+| input files, input data | input | |
+| output files, output data | output | |
+
+</SortableTable>
+
+# Resources
+
+## Books
+* *Creating Computer Software User Guides: From Manuals to Menus* by Doann Houghton-Alico (1985)
+* *The Complete Guide to Writing Software User Manuals* by Brad McGehee (1984)
+* *Creating Effective Documentation for Computer Programs* by G. Prentice Hastings (1986)
+* *Illustrating Computer Documentation: The Art of Presenting Information Graphically on Paper and Online* by William Horton (1991)
+
+## Online resources
+
+* [Center for Plain Language](https://centerforplainlanguage.org/)
+    * [Summary slides from a recent presentation](https://drive.google.com/file/d/103QdMW1kSXzzRJp-oPb_onXbHTuhQr5R/view?usp=sharing)
+* [Plain Language Training from Cultural Linguistic Services](https://hr.wisc.edu/cls/plain-language-training/)
+  * Offers in-person and online plain language certificate courses
+  * Available at no-cost to all UW faculty and staff
+* [Center for User Experience](https://it.wisc.edu/about/division-of-information-technology/center-for-accessibility-user-experience/ )

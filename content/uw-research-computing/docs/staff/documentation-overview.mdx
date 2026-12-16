@@ -1,5 +1,5 @@
 ---
-title: Writing Documentation
+title: Documentation overview
 description: How the Campus Computing guides are written, where the files live, what goes in the frontmatter, and every building block with an example of how it renders.
 sidebar:
   - staff
@@ -213,7 +213,8 @@ python3 analyze.py "$1"
 ### Tables
 
 Tables need a header row and a separator line. Wrap a command reference in `<CommandTable>`
-to give the first two columns room, and put a note under a table in `<Footnote>`.
+to give the first two columns room. Wrap a table in `<SortableTable>` when readers need to sort
+it; other tables stay static. Put a note under a table in `<Footnote>`.
 
 ````markdown
 <CommandTable>

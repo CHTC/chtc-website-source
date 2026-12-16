@@ -1,5 +1,5 @@
 ---
-title: Doc Components
+title: Components
 description: Every component the Campus Computing guides use, with its options, a guide that uses it, and one example of how it renders.
 sidebar:
   - staff
@@ -13,7 +13,7 @@ The standard components the guides use, in alphabetical order, each with one exa
 it renders. A guide uses them by name, with no import. A tag that is neither standard nor
 imported fails `npx tsx scripts/check-docs.mts` with `unknown component`. For how guides are
 written more generally, see
-[Writing documentation](/uw-research-computing/staff/writing-documentation/).
+[Documentation Overview](/uw-research-computing/staff/documentation-overview/).
 
 Leave a blank line after every opening tag and before every closing tag, as in the examples;
 otherwise the Markdown inside is treated as inline text.
@@ -102,6 +102,7 @@ standard set:
 | [`Footnote`](#footnote) | A small note under a table. |
 | [`GpuTable`](#gputable) | The GPUs in the HTC pool, from `data/gpus.yaml`. |
 | [`MiniBar`](#minibar) | A short red bar above a heading. |
+| [`SortableTable`](#sortabletable) | A Markdown table with clickable sort controls. |
 | [`Terminal`](#terminal) | A code block showing a terminal session. |
 | [`Tip`](#tip) | A red, yellow, green or light blue callout box, with an optional title bar. |
 | [`UpcomingEvents`](#upcomingevents) | The next events with a tag, from the events repository. |
@@ -506,6 +507,35 @@ Used in [Get help](/uw-research-computing/get-help/).
 ## A heading with a bar
 
 </MiniBar>
+
+## SortableTable
+
+Wrap a Markdown table in `<SortableTable>` to add sort controls to its column headings. Click a
+heading to sort ascending; click it again to sort descending. Numeric columns sort numerically,
+text columns use natural language order, and empty cells stay at the bottom. Tables outside this
+wrapper remain unchanged.
+
+```markdown
+<SortableTable>
+
+| Software | Version |
+| --- | --- |
+| Python | 3.11 |
+| R | 4.2 |
+| Julia | 1.10 |
+
+</SortableTable>
+```
+
+<SortableTable>
+
+| Software | Version |
+| --- | --- |
+| Python | 3.11 |
+| R | 4.2 |
+| Julia | 1.10 |
+
+</SortableTable>
 
 ## Terminal
 

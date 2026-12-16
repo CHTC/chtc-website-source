@@ -84,7 +84,7 @@ MDX is GitHub-flavored markdown plus components, so:
 - **Table of contents.** Every guide gets an "On this page" list of its top two heading levels beside the body. Headings are automatic; a `<Card id="…">` adds its title as an anchor and TOC entry.
 - **Code blocks** use normal fences and are syntax highlighted. A `condor` fence is highlighted as a submit file. Wrap a fence in `<Terminal>` for a terminal session (dark) or `<File>` for a file's contents (blue rule); plain fences are for everything else.
 - **Callouts** are `<Tip header="Note about NetIDs">…</Tip>`; leave out `header` for a plain box.
-- **Other blocks**: `<Button href="…">` inside `<ButtonRow>`, `<Columns>` of `<Column>` (`accent` for the red rule, `width="30%"` for a fixed share), `<Cards>` of `<Card icon="…" title="…">` (`id` adds a title anchor and TOC entry), `<MiniBar>` around a heading, `<CommandTable>` around a command table, `<Footnote>` under a table. Data-driven pieces are `<GpuTable />`, `<UpcomingEvents tag="…" limit={2} />`, `<ExcerptTabs flag="software_icon" more />` and `<FacilitatorGrid />`. The standard set is the map in `app/uw-research-computing/_components/docComponents.tsx`.
+- **Other blocks**: `<Button href="…">` inside `<ButtonRow>`, `<Columns>` of `<Column>` (`accent` for the red rule, `width="30%"` for a fixed share), `<Cards>` of `<Card icon="…" title="…">` (`id` adds a title anchor and TOC entry), `<MiniBar>` around a heading, `<CommandTable>` around a command table, `<SortableTable>` around a Markdown table you want readers to sort, and `<Footnote>` under a table. Data-driven pieces are `<GpuTable />`, `<UpcomingEvents tag="…" limit={2} />`, `<ExcerptTabs flag="software_icon" more />` and `<FacilitatorGrid />`. The standard set is the map in `app/uw-research-computing/_components/docComponents.tsx`.
 - **Leave a blank line** after an opening component tag and before its closing tag; otherwise the markdown inside is treated as inline text.
 - **Raw HTML** (`<details>`, `<iframe>`, `<img>`) works but must be valid JSX: `className` not `class`, `style={{ maxWidth: '60%' }}` not a string, `<br />` and `<img … />` self-closed, `{/* comments */}` not `<!-- -->`. A `<` or `{` in prose that is not a tag must be escaped: `\<1 GB`, `\{`.
 - **Tables** need a header row and a `|---|---|` separator line. HTML tables with multi-line cells do not compile; use a pipe table with `<br />` instead.
@@ -105,7 +105,7 @@ Frontmatter is validated at build (`app/uw-research-computing/_lib/docs.ts`); an
 
 A page's excerpt (shown on those tabs) is everything before a `{/* more */}` line, or its first paragraph.
 
-The same material, with every block rendered as an example, is on the site at `/uw-research-computing/staff/writing-documentation/` (source: `content/uw-research-computing/docs/staff/writing-documentation.mdx`). Pages under `docs/staff/` are internal: they set `noindex: true`, which keeps them out of search engines, the sitemap and the llms export.
+The same material, with every block rendered as an example, is on the site at `/uw-research-computing/staff/documentation-overview/` (source: `content/uw-research-computing/docs/staff/documentation-overview.mdx`). Pages under `docs/staff/` are internal: they set `noindex: true`, which keeps them out of search engines, the sitemap and the llms export.
 
 ### Adding a guide and placing it in a sidebar
 
