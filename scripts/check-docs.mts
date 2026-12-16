@@ -7,11 +7,14 @@
 //   npx tsx scripts/check-docs.mts
 import fs from 'fs';
 import path from 'path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { compile, createProcessor, type CompileOptions } from '@mdx-js/mdx';
 import { VFile } from 'vfile';
 import { mdxOptions } from '../mdx-options.mjs';
 import { docHeadings, getDocs, relatedPages } from '../app/uw-research-computing/_lib/docs';
 import { docComponents } from '../app/uw-research-computing/_components/docComponents';
+import { Tip } from '../app/uw-research-computing/_components/DocBlocks';
 
 type PluginSpec = string | [string, unknown];
 type Pluggable = NonNullable<CompileOptions['remarkPlugins']>[number];
@@ -99,6 +102,13 @@ for (const expected of [
 ]) {
   if (!terminalOutput.includes(expected)) {
     throw new Error(`Terminal syntax/highlighting regression: compiled output is missing ${expected}`);
+  }
+}
+
+const tipHeader = renderToStaticMarkup(createElement(Tip, { header: 'Use `Insert code` and `condor_q`' }));
+for (const expected of ['<code>Insert code</code>', '<code>condor_q</code>']) {
+  if (!tipHeader.includes(expected)) {
+    throw new Error(`Tip header regression: expected inline code ${expected} in the rendered header`);
   }
 }
 
