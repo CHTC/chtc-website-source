@@ -61,6 +61,47 @@ if (JSON.stringify(fixtureItems) !== JSON.stringify(expectedFixtureItems)) {
   throw new Error(`Anchored Card TOC regression: expected ${JSON.stringify(expectedFixtureItems)}, got ${JSON.stringify(fixtureItems)}`);
 }
 
+const terminalFixture = new VFile({
+  path: path.join(process.cwd(), 'content', 'uw-research-computing', 'docs', 'terminal-check.mdx'),
+  value: `<Terminal>
+
+\`\`\`
+[netid@ap2002]$ condor_watch_q
+4839429    -      -    1     -      1   4839429.0
+4839838    1      6    -     3     10   4839838.1 ... 4839838.9 [-->>>>>>>>>>>>######]
+Total Progress: [----->>>>>=====######]
+Updated at 2026-04-06 16:13:39
+\`\`\`
+
+\`\`\`python
+print("python")
+\`\`\`
+
+</Terminal>
+
+\`\`\`
+plain text
+\`\`\``,
+});
+const terminalOutput = String(await compile(terminalFixture, { remarkPlugins, rehypePlugins }));
+const shellLanguageCount = terminalOutput.match(/language-shell/g)?.length ?? 0;
+if (shellLanguageCount !== 0) {
+  throw new Error(`Terminal syntax regression: unlabeled fences should remain unlabeled, got ${shellLanguageCount} shell blocks`);
+}
+const idleColorCount = terminalOutput.match(/condor-watch-q-idle/g)?.length ?? 0;
+if (idleColorCount !== 2) {
+  throw new Error(`Terminal syntax regression: expected only two yellow progress-bar runs, got ${idleColorCount}`);
+}
+for (const expected of [
+  'language-python',
+  'condor-watch-q-active',
+  'condor-watch-q-done',
+]) {
+  if (!terminalOutput.includes(expected)) {
+    throw new Error(`Terminal syntax/highlighting regression: compiled output is missing ${expected}`);
+  }
+}
+
 type Node = { type: string; name?: string | null; value?: string; children?: Node[] };
 
 /** Available without an import; `DocBody` adds `ExcerptTabs`. */

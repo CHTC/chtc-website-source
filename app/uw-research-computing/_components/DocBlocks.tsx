@@ -71,6 +71,9 @@ export const Terminal = ({ children }: { children: ReactNode }) => (
       '& .hljs-meta': { color: '#79b8ff' },
       '& .hljs-variable, & .hljs-number, & .hljs-literal, & .hljs-attr': { color: '#79b8ff' },
       '& .hljs-comment': { color: '#b0b8c1' },
+      '& .condor-watch-q-idle': { color: '#f4d35e' },
+      '& .condor-watch-q-active': { color: '#56d4dd' },
+      '& .condor-watch-q-done': { color: '#7ee787' },
     }}
   >
     {children}
