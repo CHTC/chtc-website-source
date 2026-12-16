@@ -149,6 +149,8 @@ code.hljs { padding: 3px 5px; }
   background: #fff;
 }
 .chtc-doc details > summary { cursor: pointer; font-weight: 600; }
+/* A label on its own line inside <summary> is a paragraph in MDX; keep it beside the marker. */
+.chtc-doc details > summary > p { display: inline; margin: 0; }
 .chtc-doc details[open] > summary { margin-bottom: 0.5rem; }
 
 /* kramdown allowed header-less pipe tables; the converter gives them an empty header row */
