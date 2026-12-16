@@ -16,7 +16,7 @@ const HIGHLIGHT_OPTIONS = {
   // Fences in the documents name `condor` (submit files: `key = value`
   // lines and `#` comments, which the ini grammar reads well) and
   // `dockerfile`, which is not in the bundled common set.
-  aliases: { ini: ['condor'], bash: ['dockerfile', 'console', 'term'] },
+  aliases: { ini: ['condor'], bash: ['dockerfile', 'console', 'term', 'shell'] },
   plainText: ['text', 'txt', 'plain'],
 };
 
@@ -34,6 +34,7 @@ export const mdxOptions = {
   rehypePlugins: [
     'rehype-slug',
     ['rehype-highlight', HIGHLIGHT_OPTIONS],
+    local('rehypeCondorWatchQ.mjs'),
     // `export const tableOfContents`, with the ids rehype-slug gave the headings.
     '@stefanprobst/rehype-extract-toc',
     local('rehypeCardToc.mjs'),
