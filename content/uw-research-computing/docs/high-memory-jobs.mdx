@@ -232,10 +232,6 @@ If more CPUs would make your job much faster, contact a facilitator through
 the server. Count the input, the software and the output together, since they may all be
 there at once before the job ends.
 
-{/* Graphic idea: a stacked bar of the job's working directory over time, showing input
-(compressed, then unpacked), the unpacked software, and output growing until the job ends. Mark
-the peak as "what request_disk should cover". */}
-
 **Run time**: Jobs can run for up to 72 hours. High-memory jobs no longer get extra time
 automatically, so if yours may run longer, email us for options.
 
@@ -251,11 +247,6 @@ HTCondor runs your job only on a server with at least as much free memory as you
 has hundreds of servers with up to 100 GB of memory, and dozens with up to 250 GB. Requests over
 200 GB can run on the high-memory servers listed at the top of this page.
 
-{/* Graphic idea: a horizontal memory scale from 0 to 2 TB, with bands for "hundreds of
-servers (up to 100 GB)", "dozens (up to 250 GB)", "16 servers (512 GB)" and "2 servers (2 TB)".
-The bands get narrower as memory grows, to show that bigger requests have fewer servers to run
-on and so may wait longer. */}
-
 The larger your request, the fewer servers can run your job, so it may wait longer to start.
 Memory you request but do not use is also memory other people cannot use. If your job needs
 less than 200 GB, request what it needs: it can then run on many more servers.
@@ -267,10 +258,6 @@ Install your software as you would for any other job; see
 [Use Docker containers](/uw-research-computing/docker-jobs/). High-memory jobs often have large
 inputs and outputs, so most keep their data in `/staging`. See
 [Manage large data in /staging](/uw-research-computing/file-avail-largedata/).
-
-{/* Graphic idea: a data-flow diagram: /home (submit file, software) and /staging (large input
-data) flow into the job's working directory on a high-memory server, and the results flow back
-to /staging. */}
 
 ## Troubleshooting and tips
 
