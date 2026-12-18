@@ -14,8 +14,7 @@ software_icon: /uw-research-computing/guide-icons/python-icon.png
 Build a container with Python & packages installed inside. Start by reviewing 
 the container build instructions for either Apptainer or Docker. Then, when 
 following the build instructions, use the example recipes for either a 
-`.def` or `Dockerfile`, respectively. 
-
+`.def` or `Dockerfile`, respectively.
 
 1. How to build your own container: [Apptainer](/uw-research-computing/apptainer-htc/#use-an-apptainer-container-in-htc-jobs) / [Docker](/uw-research-computing/docker-build/)
 2. Tips and tricks, container recipes: [Example container recipes for Python](https://github.com/CHTC/recipes/tree/main/software/Python/)
@@ -44,7 +43,12 @@ If you need a specific version of Python 3 or would like to install your own pac
 The example recipes provided above for building your own container are intended for python packages that can be installed using `python3 -m pip install`. 
 Additional software can be installed when building your own container.
 
-For packages that need to be installed with `conda install`, see the guide on [Conda](/uw-research-computing/software-overview-htc/#quickstart). 
+<Tip header="🐍 Installing packages with Conda" color="blue">
+
+If your packages need to be installed with `conda install`, see the guide on
+[Conda](/uw-research-computing/conda-installation/) instead.
+
+</Tip>
 
 ### Executable
 
@@ -64,7 +68,12 @@ Alternatively, you can use a bash `.sh` script as the submit file `executable`, 
 python3 my-script.py
 ```
 
-In this case, remember to include your `.py` file in the `transfer_input_files` line of your submit file.
+<Tip header="⚠️ Transfer your Python script">
+
+When your executable is a `.sh` script, list your `.py` file in the `transfer_input_files` line
+of your submit file. Otherwise the job will not have the script to run.
+
+</Tip>
 
 {/* Archived 2024-05
 
