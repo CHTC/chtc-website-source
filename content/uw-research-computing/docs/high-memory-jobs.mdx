@@ -1,273 +1,250 @@
 ---
 title: Submit High Memory Jobs
-description: 'The examples and information in the below guide areuseful ONLY if: - you already have an account on a CHTC-administered submit server - your jobs will use more than ~120 GB of memory'
+description: How to measure how much memory your jobs need, and how to request memory, CPUs and disk for jobs that run on CHTC's high-memory servers.
 sidebar:
   - htc
 category: Special use cases
+related_pages:
+  - testing-jobs
+  - variable-memory
+  - file-avail-largedata
+  - inter-submit
 ---
 
-**The examples and information in the below guide areuseful ONLY if:**
--   you already have an account on a CHTC-administered submit server
--   your jobs will use more than \~120 GB of memory
+Most jobs need **less than 100 GB** of memory, but work such as genome assembly or large
+simulations can need **more than 200 GB**. Jobs like these are what CHTC's **high-memory
+servers** are built for.
 
-**To best understand the below information, users should already befamiliar with:**
-1.  Using the command-line to: navigate directories,
-    create/edit/copy/move/delete files and directories, and run intended
-    programs (aka \"executables\").
-2.  [CHTC\'s Intro to Running HTCondor Jobs](/uw-research-computing/htcondor-job-submission/)
-3.  CHTC\'s guides for handling large data ([Guide
-    here](/uw-research-computing/file-avail-largedata/)) and software installation.
+This guide shows you how to measure how much memory your job needs and how to request it, so your job starts sooner
+and does not go on hold for running out of memory.
 
-Overview
---------
+Our high-memory servers have the following specs:
 
-A high-memory job is one that requires a significantly larger amount of
-memory (also known as RAM) than a typical high throughput job usually
-over 200 GB and up to 1-4 TB. In the following guide, we cover resources
-and recommendations for running high-memory work in CHTC. **However,
-please make sure to email us if you believe you will need to run
-\"high-memory\" work for the first time, or are planning the execution
-of new \"high-memory\" work that is different from what you\'ve run
-before.** We\'ll happily help you with some personalized tips and
-considerations for getting your work done most efficiently.
+| Number of servers | Memory per server | CPUs per server | Local disk space on server | Names |
+| --- | --- | --- | --- | --- |
+| 16 | 512 GB | 40 | 1.2 TB | `e2003` to `e2018` |
+| 2 | 2 TB | 80 | 3.5+ TB | `mem2001`, `mem2002` |
 
-1.  [High Memory Resources in CHTC](#1-high-memory-resources-in-chtc)
-2.  [Getting Started](#2-getting-started)
-3.  [Running High Memory Jobs](#3-running-high-memory-job)
+<Tip header="💡 New to high-memory work?" color="yellow">
 
+If you are running high-memory jobs for the first time, or planning work that differs from what
+you have run before, we recommend you contact us through [Get Help](/uw-research-computing/get-help/)
+or at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu). We can help with personalized tips for getting
+your work done most efficiently.
 
-<div id="resoures"></div>
+</Tip>
 
+## Prerequisites
 
-**1. High Memory Resources in CHTC**
-================================
+- A CHTC account. If you do not have one, [request an account](/uw-research-computing/form/).
+- Experience submitting jobs. If you have not submitted one before, we recommend you start with
+  our hands-on tutorial,
+  [Practice: Submit HTC Jobs using HTCondor](/uw-research-computing/htcondor-job-submission/).
+- Software that can run on any CHTC server, either in a container or as a compressed
+  installation that your job unpacks. See
+  [Overview: How to Use Software](/uw-research-computing/software-overview-htc/).
+- If your files are large, they should be in `/staging`. See
+  [Manage large data in /staging](/uw-research-computing/file-avail-largedata/).
 
-Our high memory servers have the following specs:
+## Example: submit file
 
+A high-memory job uses the same kind of submit file as any other job. Most of the lines stay
+the same, and the main difference is in what you request. For this example, we use the submit
+file from our [Hello World example](/uw-research-computing/htcondor-job-submission/):
 
-  | Number of servers| Memory per server | CPUs per server | Local disk space on server | Names |
-  | --- | --- | --- | --- | --- |
-  | 16 | 512 GB | 40 | 1.2 TB | `e2003`-`e2018` |
-  | 2 | 2 TB | 80 | 3.5+ TB | `mem2001`, `mem2002` |
+<File>
 
+```condor
+# hello-world.sub
 
-<div id="get-started"></div>
+# Specify your executable (single binary or a script that runs several
+#  commands) and arguments to be passed to jobs.
+#  $(Process) will be a integer number for each job, starting with "0"
+#  and increasing for the relevant number of jobs.
+shell = ./hello-world.sh $(Process)
 
+# Specify the name of the log, standard error, and standard output (or
+# "screen output") files. Wherever you see $(Cluster), HTCondor will insert the
+#  queue number assigned to this set of jobs at the time of submission.
+log = hello-world_$(Cluster)_$(Process).log
+error = hello-world_$(Cluster)_$(Process).err
+output = hello-world_$(Cluster)_$(Process).out
 
-**2. Getting Started**
-==================
+# Transfer our executable script
+transfer_input_files = hello-world.sh
 
-<div id="id"></div>
+# Requirements (e.g., operating system) your job needs, what amount of
+# compute resources each job will need on the computer where it runs.
+request_cpus = 1
+request_memory = 1GB
+request_disk = 5GB
 
+# Run 3 instances of our job:
+queue 3
+```
 
-A. Identifying High Memory Jobs
--------------------------------
+</File>
 
-Jobs that request over 200GB of memory in their [submit file](#submit)
-can run on our dedicated high memory machines. However, if your job
-doesn\'t need quite that much memory, it\'s good to request less, as
-doing so will allow your job(s) to run on more servers, since CHTC has
-hundreds of servers with up to 100 GB of memory and dozens of servers
-with up to 250 GB of memory.
+This file asks for 1 CPU, 1 GB of memory and 5 GB of disk, which is enough for `Hello World` but
+**far less** than a high-memory job needs. Update these settings using the results of your test
+jobs:
 
-<div id="testing"></div>
+**`request_memory`**: Make this as accurate as you can. Base it on your
+[test jobs](#try-it-yourself-estimate-your-jobs-memory), the software's documentation, or
+colleagues who run the same program. A job that uses more memory than it requested goes on
+hold. If your program has an option that limits its memory, set it a little below
+`request_memory`. If only some of your jobs need extra memory, see
+[Request variable memory](/uw-research-computing/variable-memory/).
 
+<Tip header="📏 Units" color="blue">
 
-B. Testing
-----------
+Log files report memory in megabytes (MB). In your submit file you can write `GB`:
+`request_memory = 230GB`. 1 GB is 1,024 MB.
 
-Before running a full-size high-memory job, make sure to use a small
-subset of data in a test job. Not only will this give you a chance to
-try out the submit file syntax and make sure your job runs, but it can
-help you estimate how much memory and/or disk you will need for a job
-using your full data.
+</Tip>
 
-You can also use interactive jobs to test commands that will end up in
-your \"executable\" script. To run an interactive job, prepare your
-submit file as usual. Note that for an interactive job, you should use a
-smaller memory request (and possibly lower CPU and disk as well) than
-for the final job (so that the interactive job starts) and plan to
-simply test commands, not run the entire program. To submit interactive
-job, use the `-i` flag with `condor_submit`:
+**`request_cpus`**: Programs that use a lot of memory can sometimes use several CPUs too.
+Request more than one only if your program can use them, and set your program's thread or CPU
+option to the same number. Jobs that request fewer CPUs start sooner, so we recommend:
 
+| If you request this much memory | Request fewer than this many CPUs |
+| --- | --- |
+| Up to 100 GB | 4 |
+| 100 to 500 GB | 8 |
+| 500 GB to 1 TB | 16 |
+| 1 to 2 TB | 20 |
+| More than 2 TB | 32 |
+
+<Tip header="💡 Need more CPUs?" color="yellow">
+
+If more CPUs would make your job much faster, contact a facilitator through
+[Get Help](/uw-research-computing/get-help/) or at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu).
+
+</Tip>
+
+**`request_disk`**: Request the most space your job will ever use in its working directory on
+the server. Count the input, the software and the output together, since they may all be
+there at once before the job ends.
+
+**Run time**: Jobs can run for up to 72 hours. High-memory jobs no longer get extra time
+automatically, so if yours may run longer, email us for options.
+
+**Other requirements**: If your job uses files in `/staging` or a Docker container, add the lines
+those need. See [Manage large data in /staging](/uw-research-computing/file-avail-largedata/)
+and [Running HTC Jobs Using Docker Containers](/uw-research-computing/docker-jobs/).
+
+## Technical background
+
+### How memory requests decide where your job runs
+
+HTCondor runs your job only on a server with at least as much free memory as you request. CHTC
+has hundreds of servers with up to 100 GB of memory, and dozens with up to 250 GB. Requests over
+200 GB can run on the high-memory servers listed at the top of this page.
+
+The larger your request, the fewer servers can run your job, so it may wait longer to start.
+Memory you request but do not use is also memory other people cannot use. If your job needs
+less than 200 GB, request what it needs: it can then run on many more servers.
+
+### Software and data
+
+Install your software as you would for any other job; see
+[How to use software](/uw-research-computing/software-overview-htc/) or
+[Use Docker containers](/uw-research-computing/docker-jobs/). High-memory jobs often have large
+inputs and outputs, so most keep their data in `/staging`. See
+[Manage large data in /staging](/uw-research-computing/file-avail-largedata/).
+
+## Troubleshooting and tips
+
+### My job went on hold for using too much memory
+
+List your held jobs and the reason each is held:
 
 <Terminal>
 
-``` 
-[alice@submit]$ condor_submit -i submit.file
+```shell
+[alice@ap2002 ~]$ condor_q -hold
 ```
 
 </Terminal>
 
+If the reason mentions memory, check the job's log file for how much it used, then raise its
+request and release it:
 
-After waiting for the interactive job to start, this should open a bash
-session on an execute machine, which will allow you to test your
-commands interactively. Once your testing is done, make the appropriate
-changes to your executable, adjust your resource requests, and submit
-the job normally.
+<Terminal>
 
-
-<div id="consult"></div>
-
-
-C. Consult with Facilitators
-----------------------------
-
-If you are unsure how to run high-memory jobs on CHTC, or if you\'re not
-sure if everything in this guide applies to you, get in touch with a
-research computing facilitator by emailing [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu).
-
-
-<div id="running"></div>
-
-
-**3. Running High Memory Job**
-===========================
-
-
-<div id="submit"></div>
-
-
-A. Submit File
---------------
-
-The submit file shown in our [Hello World example](/uw-research-computing/htcondor-job-submission/) is
-a good starting point for building your high memory job submit file. The
-following are places where it\'s important to customize:
-
--   **`request_memory`**: It is crucial to make this request as accurate
-    as you can by [testing](#b-testing) at a small scale if possible (see
-    above). Online documentation/help pages or your colleagues\'
-    experience is another source of information about required memory.  
-
-
--   **Long running jobs**: If your high memory job is likely to run
-    longer than our 3-day time limit, please email us for options on how
-    to run for longer. In the past, high memory jobs received an extra
-    time allowance automatically but this is no longer the case.
--   **`request_cpus`**: Sometimes, programs that use a large amount of
-    memory can also take advantage of multiple CPUs. If this is the case
-    for your program, you can request multiple CPUs. However, **it is
-    always easier to start jobs that request fewer number of cores,
-    rather than more**. We recommend:
-
-
-          | Requesting \_\_\_ of memory? | Request fewer than \_\_\_ CPUs |
-      | --- | --- |
-      | up to 100 GB | 4 |
-      | 100-500 GB | 8 |
-      | 500GB-1TB | 16 |
-      | 1-1.5TB | 20 |
-      | 1.5-2TB | 20 |
-      | 2TB or greater | 32 |
-
-
-    If you think a higher CPU request would significantly improve your
-    job\'s performance, contact a facilitator.  
-
--   **`request_disk`**: Request the maximum amount of data your job will
-    ever have within the job working directory on the execute node,
-    including all output and input (which will take up space before some
-    of it is removed from the job working directory at the end of the
-    job).  
-    
--   **Other requirements**: if your job uses files from [our large data
-    space](/uw-research-computing/file-avail-largedata/), or [Docker for
-    software](/uw-research-computing/docker-jobs/), add the necessary requirements for
-    these resources to your submit file.
-
-Altogether, a sample submit file may look something like this:
-
-``` {.sub}
-### Example submit file for a single staging-dependent job
-
-# Files for the below lines will all be somewhere within /home/username,
-# and not within /staging/u/username
-log = run_myprogram.log
-executable = run_Trinity.sh
-output = $(Cluster).out
-error = $(Cluster).err
-transfer_input_files = trinityrnaseq-2.0.1.tar.gz
-
-# Require execute servers that have large data staging
-Requirements = (Target.HasCHTCStaging == true)
-
-# Memory, disk and CPU requests
-request_memory = 200GB
-request_disk = 100GB
-request_cpus = 4
-
-# Submit 1 job
-queue 1
-### END
+```shell
+[alice@ap2002 ~]$ condor_qedit 84531.0 RequestMemory 256000
+[alice@ap2002 ~]$ condor_release 84531.0
 ```
 
+</Terminal>
 
-<div id="software"></div>
+<Tip header="⚠️ Enter memory in megabytes">
 
+Remember that HTCondor measures `RequestMemory` in megabytes, so the number you give
+`condor_qedit` is in MB, not GB. To request 250 GB, enter `256000` (250 × 1,024). Entering
+`250` would request only 250 MB, and the job would go on hold again.
 
-B. Software
------------
+</Tip>
 
-Like any other job, the best option for high memory work is to create a
-portable installation of your software. We have guides for [scripting
-languages](/uw-research-computing/howto_overview/) and [using
-Docker](/uw-research-computing/docker-jobs/), and can otherwise provide individual
-support for program installation [during office hours or over
-email](/uw-research-computing/get-help/).
+Then update `request_memory` in your submit file for the next time.
 
+### My job has been idle for a long time
 
-<div id="executable"></div>
+Large requests take longer to match. To see why a job has not started, run
+`condor_q -better-analyze` with its job ID:
 
+<Terminal>
 
-C. \"Executable\" script
-------------------------
-
-As described in many of our guides (for
-[software](/uw-research-computing/howto_overview/) or for using [large
-data](/uw-research-computing/file-avail-largedata/)), you will need to write a script
-that will run your software commands for you and that will serve as the
-submit file \"executable\". Things to note are:
-
--   If using files from our large data staging space, follow the
-    recommendations in our [guide](/uw-research-computing/file-avail-largedata/).
--   If using multiple cores, make sure that you request the same number
-    of \"threads\" or \"processes\" in your command as you requested in
-    your [submit file](#submit).
-
-Altogether, a sample script may look something like this (perhaps called
-`run_Trinity.sh`):
-
-
-<File>
-
-``` 
-#!/bin/bash
-# Copy input data from /staging to the present directory of the job
-# and un-tar/un-zip them.  
-cp /staging/u/username/reads.tar.gz ./
-tar -xzvf reads.tar.gz
-rm reads.tar.gz
-
-# Set up the software installation in the job working directory, and 
-# add it to the job's PATH
-tar -xzvf trinityrnaseq-2.0.6-installed.tar.gz
-rm trinityrnaseq-2.0.6-installed.tar.gz
-export PATH=$(pwd)/trinityrnaseq-2.0.6:$PATH
-
-# Run software command, referencing input files in the working directory and 
-# redirecting "stdout" to a file.  Backslashes are line continuation.
-Trinity --seqType fq --left reads_1.fq \
---right reads_2.fq --CPU 4 --max_memory \
-20G > trinity_stdout.txt
-
-# Trinity will write output to the working directory by default, 
-# so when the job finishes, it needs to be moved back to /staging
-tar -czvf trinity_out_dir.tar.gz trinity_out_dir
-cp trinity_out_dir.tar.gz trinity_stdout.txt /staging/u/username/
-rm reads_*.fq trinity_out_dir.tar.gz trinity_stdout.txt
-
-### END
+```shell
+[alice@ap2002 ~]$ condor_q -better-analyze 84531.0
 ```
 
-</File>
+</Terminal>
+
+To help it start sooner:
+
+- Check that `request_memory` is not much higher than your tests showed.
+- Lower `request_cpus` to the [recommended amount](#example-submit-file) for your memory request.
+
+<Tip header="🧹 Clear out /staging">
+
+Large files fill your `/staging` quota fast, and output sent to a full quota fails.
+Delete files running jobs no longer need, and [check your quota](/uw-research-computing/check-quota/).
+
+</Tip>
+
+## FAQs
+
+<details>
+<summary><strong>Is my job a high-memory job?</strong></summary>
+
+If your tests show it needs more than about 200 GB of memory, yes. If it needs less, request
+what it needs and it will run on the regular servers, which are far more numerous.
+
+</details>
+
+<details>
+<summary><strong>Why not request extra memory just to be safe?</strong></summary>
+
+Fewer servers can run a larger request, so your job waits longer to start, and memory you do
+not use is blocked for other people. Add a modest margin to your test results instead.
+
+</details>
+
+<details>
+<summary><strong>What is the most memory I can request?</strong></summary>
+
+The largest servers have 2 TB of memory. If your job needs more, email us at
+[chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu).
+
+</details>
+
+<details>
+<summary><strong>Can a high-memory job run for longer than 72 hours?</strong></summary>
+
+Not by default. [Contact us](mailto:chtc@cs.wisc.edu) before you submit to discuss options, or use
+[checkpointing](/uw-research-computing/checkpointing/) so your job can stop and pick up where it
+left off.
+
+</details>
