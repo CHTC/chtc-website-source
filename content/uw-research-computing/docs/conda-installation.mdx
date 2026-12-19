@@ -30,7 +30,7 @@ Create your own portable copy of your Conda packages:
 <Tip header="⚠️ Depends on the operating system">
 
 This approach is sensitive to the operating system of the execution point.
-We recommend building a container instead, but are keeping these instructions as a backup.
+We highly recommend building a container instead but are keeping these instructions as a backup.
 
 </Tip>
 
@@ -396,9 +396,7 @@ Conda environment file.
 <Tip header="⚠️ Over 100 MB? Do not use transfer_input_files">
 
 If the tarball is larger than 100 MB, **do not transfer it using `transfer_input_files`**.
-Instead, plan to use either CHTC's web proxy, SQUID, or the large data filesystem, Staging.
-Contact the research computing facilitators at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu) to
-determine the best option for your jobs.
+Instead, use your `/staging` directory (meant for large files) to stage the tarball.
 
 </Tip>
 
