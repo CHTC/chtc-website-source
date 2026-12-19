@@ -27,12 +27,8 @@ following the build instructions, use the example recipes for either a
 
 Create your own portable copy of your Conda packages:
 
-<Tip header="⚠️ Depends on the operating system">
-
-This approach is sensitive to the operating system of the execution point.
-We recommend building a container instead, but are keeping these instructions as a backup.
-
-</Tip>
+> This approach is sensitive to the operating system of the execution point. 
+> We recommend building a container instead, but are keeping these instructions as a backup.
 
 {/* more */}
 
@@ -64,13 +60,7 @@ Otherwise, you can use a bash `.sh` script as the submit file `executable`:
 ```
 
 where the contents of the file are the commands that you want to execute using your conda environment.
-
-<Tip header="⚠️ Do not activate the environment in a container">
-
-If you are using a container, do not try to activate the conda environment in the executable.
-The packages are already loaded when the container starts.
-
-</Tip>
+You do not and should not try to activate the conda environment in the executable if you are using a container.
 
 ### Specifying Exact Dependency Versions
 
@@ -232,12 +222,8 @@ We recommend that you enter "yes".
 Once you've completed the installer, you'll be prompted to restart your terminal. 
 Log out and log back in, and conda will be ready to use to set up your software.
 
-<Tip header='💡 If you chose "no"' color="yellow">
-
-Save the `eval` command shown by the installer so that you can reactivate the Miniconda
-installation when needed in the future.
-
-</Tip>
+> If you choose "no" you'll want to save the `eval` command shown by the installer so that you can reactivate the 
+> Miniconda installation when needed in the future.
 
 ### 2. Create a conda "environment" with your software
 
@@ -331,12 +317,10 @@ of commands:
 </Terminal>
 
 
-<Tip header="📚 More about Miniconda" color="blue">
-
-See the [official conda documentation](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
-for more information on creating and managing environments with `conda`.
-
-</Tip>
+> ### More about Miniconda
+> 
+> See the [official conda documentation](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for 
+> more information on creating and managing environments with `conda`. 
 
 ### 3. Create Software Package
 
@@ -391,16 +375,10 @@ When this step finishes, you should see a file in your current directory named
 
 The tar archive, `env-name.tar.gz`, created in the previous step will be used as input for 
 subsequent job submission. As with all job input files, you should check the size of this 
-Conda environment file.
-
-<Tip header="⚠️ Over 100 MB? Do not use transfer_input_files">
-
-If the tarball is larger than 100 MB, **do not transfer it using `transfer_input_files`**.
-Instead, plan to use either CHTC's web proxy, SQUID, or the large data filesystem, Staging.
-Contact the research computing facilitators at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu) to
-determine the best option for your jobs.
-
-</Tip>
+Conda environment file. **If >100MB in size, you should NOT transfer the tar ball using 
+`transfer_input_files`**. Instead, you should plan to use either CHTC's web proxy, SQUID or 
+large data filesystem Staging. Please contact a research computing facilitators at 
+chtc@cs.wisc.edu to determine the best option for your jobs. 
 
 More information is available at [File Availability with Squid Web Proxy](/uw-research-computing/htc-job-file-transfer/) 
 and [Managing Large Data in HTC Jobs](/uw-research-computing/file-avail-largedata/).

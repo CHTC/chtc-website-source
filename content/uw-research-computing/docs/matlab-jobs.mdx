@@ -24,13 +24,18 @@ following the build instructions, use the example recipes for either a
 
 ### Needed submit file option
 
-<Tip header="⚠️ Add a concurrency limit for Matlab">
-
-Because Matlab is licensed software, you **must** add `concurrency_limits = MATLAB:1` to your
-submit file. Without it, your jobs or other users' jobs may fail to get a license from the
-license server.
-
-</Tip>
+> **Note**: Because Matlab is a licensed software, you **must** add the following line to your submit file:
+> 
+>
+> >
+> ```
+> concurrency_limits = MATLAB:1
+> ```
+>
+>
+>
+> 
+> Failure to do so may cause your or other users' jobs to fail to obtain a license from the license server.
 
 {/* more */}
 
