@@ -28,7 +28,7 @@ following the build instructions, use the example recipes for either a
 Create your own portable copy of your Conda packages:
 
 > This approach is sensitive to the operating system of the execution point. 
-> We recommend building a container instead, but are keeping these instructions as a backup.
+> We highly recommend building a container instead but are keeping these instructions as a backup.
 
 {/* more */}
 
@@ -376,9 +376,8 @@ When this step finishes, you should see a file in your current directory named
 The tar archive, `env-name.tar.gz`, created in the previous step will be used as input for 
 subsequent job submission. As with all job input files, you should check the size of this 
 Conda environment file. **If >100MB in size, you should NOT transfer the tar ball using 
-`transfer_input_files`**. Instead, you should plan to use either CHTC's web proxy, SQUID or 
-large data filesystem Staging. Please contact a research computing facilitators at 
-chtc@cs.wisc.edu to determine the best option for your jobs. 
+`transfer_input_files`**. Instead, use your `/staging` directory (meant for large files) 
+to stage the tarball.
 
 More information is available at [File Availability with Squid Web Proxy](/uw-research-computing/htc-job-file-transfer/) 
 and [Managing Large Data in HTC Jobs](/uw-research-computing/file-avail-largedata/).
