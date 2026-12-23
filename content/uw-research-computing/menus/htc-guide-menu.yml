@@ -157,6 +157,8 @@
       url: "/uw-research-computing/high-memory-jobs"
     - text: "Machine learning jobs"
       url: "/uw-research-computing/machine-learning-htc"
+    - text: "Store secrets and credentials for your jobs"
+      url: "/uw-research-computing/store-credentials"
     - text: "Custom Linux versions"
       url: "/uw-research-computing/os-request-htc"
 
